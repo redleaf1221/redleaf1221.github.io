@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>野生的reverse题目与Inno Setup逆向 · MathTangent&#39;s Blog</title>
+
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="http://redleaf1221.github.io/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="野生的reverse题目与Inno Setup逆向 · MathTangent&#39;s Blog">
+<meta property="og:site_name" content="MathTangent&#39;s Blog">
+<meta property="og:url" content="http://redleaf1221.github.io/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/">
+<meta property="article:published_time" content="2026-11-28T04:18:58.000Z">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/term.css">
+<style>:root{--accent: #5ad1c8;}</style>
+<script>
+  (function () {
+    try {
+      var stored = window.localStorage.getItem('term-theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+    } catch (e) { /* no-op */ }
+  })();
+</script>
+<meta name="generator" content="Hexo 8.1.2">
+
+</head>
+<body class="t-post" data-home-title="首页" data-close-label="关闭" data-page-kind="post">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="全部文章" aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+
+    </button>
+
+    <a class="brand" href="/">
+      
+      <img class="brand-avatar" src="/icon.jpg" alt="" width="30" height="30" loading="lazy">
+      
+      <span class="brand-name">MathTangent&#39;s Blog</span>
+    </a>
+
+    <nav class="site-nav" data-nav>
+      
+      <a class="nav-link is-active" href="/articles/" data-nav-key="articles">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+        <span class="nav-text">文章</span>
+      </a>
+      
+      <a class="nav-link" href="/friends/" data-nav-key="friends">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16 6.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17.6 14.4c1.9.5 3.1 2.1 3.1 4.2"/></svg>
+
+
+        <span class="nav-text">友链</span>
+      </a>
+      
+      <a class="nav-link" href="/about/" data-nav-key="about">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/></svg>
+
+
+        <span class="nav-text">关于</span>
+      </a>
+      
+    </nav>
+  </div>
+
+  <div class="topbar-right">
+    
+    <a class="icon-btn" href="https://www.github.com/redleaf1221" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4 4 0 0 0-1.2-3.1c3.9-.4 5.2-2.6 5.2-5.6a5.5 5.5 0 0 0-1.5-3.8 4.7 4.7 0 0 0-.1-3.6s-1.1-.3-3.6 1.3a13 13 0 0 0-6.6 0C4.7 1.6 3.6 1.9 3.6 1.9a4.7 4.7 0 0 0-.1 3.6A5.5 5.5 0 0 0 2 9.3c0 3 1.3 5.2 5.2 5.6A4 4 0 0 0 6 17.7V22"/><path d="M9 19c-2.5.8-3-1.5-4.5-2"/></svg>
+    </a>
+    
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+      
+
+<svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+
+
+      
+
+<svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+
+
+    </button>
+  </div>
+</header>
+
+
+    <div class="app-body">
+      
+<aside class="sidebar" data-sidebar aria-label="全部文章">
+  <a class="sidebar-head" href="/articles/" data-path="/articles/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+
+
+    <span class="sidebar-title">全部文章</span>
+    <span class="sidebar-total">5</span>
+  </a>
+
+  <a class="sidebar-head sidebar-alt" href="/tags/" data-path="/tags/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 13.3 13 20.7a2 2 0 0 1-2.8 0L3 13.5V3.9h9.6l7.8 7.8a1.6 1.6 0 0 1 0 1.6z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg>
+
+
+    <span class="sidebar-title">按标签检索</span>
+    <span class="sidebar-total">7</span>
+  </a>
+
+  <label class="sidebar-search">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4.5 4.5"/></svg>
+
+
+    <input type="search" placeholder="搜索文章…" data-search autocomplete="off" spellcheck="false">
+  </label>
+
+  
+  <nav class="sidebar-nav" data-sidebar-nav>
+    <ul class="tree tree-root">
+  
+  <li class="tree-node is-collapsed" data-tree-key="CTF">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">CTF</span>
+      <span class="tree-count">2</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" data-post-path="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" title="野生的reverse题目与Inno Setup逆向">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">野生的reverse题目与Inno Setup逆向</span>
+  <time class="tree-post-date" datetime="2026-11-28T04:18:58.000Z">2026-11-28</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" data-post-path="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" title="TSCTF-J 2026重生之我有溜溜梅系统">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">TSCTF-J 2026重生之我有溜溜梅系统</span>
+  <time class="tree-post-date" datetime="2026-10-26T11:20:18.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="Projects">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">Projects</span>
+      <span class="tree-count">2</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" data-post-path="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" title="纳米采音-All You Need Is Matching Pursuit">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">纳米采音-All You Need Is Matching Pursuit</span>
+  <time class="tree-post-date" datetime="2026-11-13T10:36:12.000Z">2026-11-13</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" data-post-path="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" title="[琵琶曲]IDAPython(9.3) vs Conda">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">[琵琶曲]IDAPython(9.3) vs Conda</span>
+  <time class="tree-post-date" datetime="2026-10-27T02:17:37.000Z">2026-10-27</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="sh1t">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">sh1t</span>
+      <span class="tree-count">1</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" data-post-path="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" title="严肃搭建blog中">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">严肃搭建blog中</span>
+  <time class="tree-post-date" datetime="2026-10-26T09:23:16.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  
+</ul>
+
+  </nav>
+  
+
+  <div class="sidebar-foot">
+    <a class="sidebar-foot-link" href="/archives/">归档</a>
+  </div>
+</aside>
+
+      <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+      <div class="content-col">
+        
+<div class="tabbar" data-tabbar>
+  <div class="tabbar-track" data-tabs>
+    
+    <div class="tab is-active" data-tab data-tab-path="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/">
+      <a class="tab-link" href="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" data-tab-link>
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-title">野生的reverse题目与Inno Setup逆向</span>
+      </a>
+      <button class="tab-close" type="button" data-tab-close aria-label="关闭">×</button>
+    </div>
+    
+  </div>
+</div>
+
+        <main class="content" id="main" data-tab-pane data-page-kind="post" data-tab-title="野生的reverse题目与Inno Setup逆向">
+          
+<article class="post">
+  <nav class="crumbs">
+    <a href="/articles/">文章</a>
+    
+    <span class="crumb-sep">/</span><span class="crumb-current">CTF</span>
+    
+  </nav>
+
+  <header class="post-head">
+    <h1 class="post-title">野生的reverse题目与Inno Setup逆向</h1>
+    <div class="post-meta">
+      <span class="meta-item">发布于 <time datetime="2026-11-28T04:18:58.000Z">2026-11-28</time></span>
+      
+      <span class="meta-item">约 6 分钟</span>
+    </div>
+    
+    <div class="post-tags">
+      <a class="chip chip-tag" href="/tags/reverse/">#reverse</a>
+    </div>
+    
+  </header>
+
+  <div class="article-grid has-toc">
+    <div class="post-main">
+      
+      <div class="post-lead"><p>学习版资源当然要用来学习!</p>
+</div>
+      
+      <div class="post-body" id="post-body">
+        <h2 id="你成功引起了我的注意"><a href="#你成功引起了我的注意" class="headerlink" title="你成功引起了我的注意"></a>你成功引起了我的注意</h2><p>正在笔者愉快地网上冲浪并如巨龙一般收集藏品时,一则这样的发布<sup class="fn-ref" id="fnref1"><a href="#fn1">1</a></sup>直接让我眩晕瘫坐:</p>
+<p><img src="intro.png" alt="Aosumi CTF Challenge #2" title="?!67!?"></p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">Aosumi CTF Challenge #2</span><br><span class="line">Download 1.6.0tp67: ...</span><br><span class="line">If you can install this, you will see a flag.txt containing AosumiCTF&#123;XXXXX-XXXXX-XXXXX-XXXXX-XXXXX&#125;, the five-segment code is the redemption code to access to source code of 1.6.0tp1. Use it in ...</span><br><span class="line">Eventually I will release the src anyways, maybe a few days later.</span><br><span class="line"></span><br><span class="line">How many corners has fog?</span><br><span class="line">Every answer has to be right. The questions are absurd. The installer’s logic is precise. Find out how it decides what counts as an answer.</span><br><span class="line">Category: pwn </span><br></pre></td></tr></table></figure>
+
+<h2 id="拿着手机找手机"><a href="#拿着手机找手机" class="headerlink" title="拿着手机找手机"></a>拿着手机找手机</h2><p>下载,查壳,<code>Exeinfo PE</code>告诉我们这是一个由<code>Inno Setup</code>打包的安装包,以及<code>try InnoExtractor</code>之类的.</p>
+<p><img src="exeinfope.png" alt="Exeinfo PE的输出" title="打得过DIE"></p>
+<p>秉持着CTF作者不应该对我进行锁机,勒索,格盘之类操作的理念,打开这个安装包:</p>
+<p><img src="questions.png" alt="安装包有1000个问题需要回答" title="这是人话吗"></p>
+<p>根据题面,显然我们需要对这个安装包进行逆向,来获取这1000个问题的答案.</p>
+<p>在继续网上冲浪后,我们能从神秘的东方网站找到连神秘的北方网站<del>rut****er</del>都下载不到的,带着神秘<code>version.dll</code>的<code>InnoExtractor 2027 Ultra</code><sup class="fn-ref" id="fnref2"><a href="#fn2">2</a></sup>.</p>
+<p>直接把安装包拖进去,我们便能看到:</p>
+<p><img src="innoextractor.png" alt="InnoExtractor 文件列表" title="全都是加密的哦"></p>
+<p>安装包的主体逻辑就在<code>CompiledCode.bin</code>和<code>install_script.iss</code>中.</p>
+<p>解压出<code>install_script.iss</code>,我们可以看到这些内容<sup class="fn-ref" id="fnref3"><a href="#fn3">3</a></sup>:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br></pre></td><td class="code"><pre><span class="line">; Created by &quot;innounp&quot; version 2.71.3</span><br><span class="line">; Setup file: SVF_Unofficial-1.6.0tp67-windows-x64-setup.exe</span><br><span class="line">; Inno Setup Version: 7.1.1 (Unicode)</span><br><span class="line"></span><br><span class="line">[Setup]</span><br><span class="line">AppName=Synthesizer V Studio Flat</span><br><span class="line">AppId=SynthesizerVStudioFlat150</span><br><span class="line">AppVersion=1.6.0tp67</span><br><span class="line">AppMutex=SVF1.5.0.Editor,SVF1.5.0.Manager</span><br><span class="line">DefaultDirName=&#123;localappdata&#125;\Programs\Synthesizer V Studio Flat</span><br><span class="line">DefaultGroupName=Synthesizer V Studio Flat</span><br><span class="line">OutputBaseFilename=SVF_Unofficial-1.6.0tp67-windows-x64-setup</span><br><span class="line">UninstallDisplayIcon=&#123;app&#125;\synthv-flat.exe</span><br><span class="line">Compression=lzma2</span><br><span class="line">; Encryption=yes</span><br><span class="line">; PasswordTest=1036791107</span><br><span class="line">; EncryptionKDFSalt=26117f5648a11f1ac265b598333c2362</span><br><span class="line">; EncryptionKDFIterations=220000</span><br><span class="line">ArchitecturesAllowed=x64compatible</span><br><span class="line">ArchitecturesInstallIn64BitMode=x64compatible</span><br><span class="line">PrivilegesRequired=lowest</span><br><span class="line">PrivilegesRequiredOverridesAllowed=commandline</span><br><span class="line">ChangesAssociations=no</span><br><span class="line">ShowLanguageDialog=yes</span><br><span class="line">AllowNoIcons=yes</span><br><span class="line">LicenseFile=embedded\License.txt</span><br><span class="line">WizardStyle=modern light</span><br><span class="line">WizardImageFile=embedded\WizardImage0.png</span><br><span class="line">WizardSmallImageFile=embedded\WizardSmallImage0.png</span><br><span class="line">;TimeStampsInUTC=yes</span><br><span class="line"></span><br><span class="line">[Files]</span><br><span class="line">Source: &quot;&#123;app&#125;\Read me.txt&quot;; DestDir: &quot;&#123;app&#125;&quot;; Flags: ignoreversion </span><br><span class="line">Source: &quot;&#123;app&#125;\WebView2Loader.dll&quot;; DestDir: &quot;&#123;app&#125;&quot;; Flags: ignoreversion </span><br><span class="line">Source: &quot;&#123;app&#125;\audio2score-b.bin&quot;; DestDir: &quot;&#123;app&#125;&quot;; Flags: ignoreversion </span><br><span class="line">Source: &quot;&#123;app&#125;\audio2score.dnni&quot;; DestDir: &quot;&#123;app&#125;&quot;; Flags: ignoreversion </span><br><span class="line">(下略)</span><br></pre></td></tr></table></figure>
+
+<p>实际逻辑则藏在<code>CompiledScript.bin</code>中.这个文件里包含的是<code>Pascal</code>字节码,更准确地说,是<code>RemObjects PascalScript</code>.</p>
+<p>你可以像我一样继续网上冲浪并找到一大堆<code>ROPS</code>之类的老古董,并最终选定<code>ipfstool.NET</code>来反汇编出一个<code>CompiledCode.txt</code>,不过…</p>
+<p><img src="deccode.png" alt="InnoExtractor自带反汇编功能" title="不过这个用的也是ipfstool罢了"></p>
+<p>拿到<code>CompiledCode.txt</code>,然后就可以丢给溜溜梅分析了.</p>
+<h2 id="溜溜梅神力"><a href="#溜溜梅神力" class="headerlink" title="溜溜梅神力"></a>溜溜梅神力</h2><p>找到所有函数名:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">READCTFBLOCK(S32, out UnicodeString, out UnicodeString)</span><br><span class="line">VERIFYCTFANSWERS(TSTRINGS, out UnicodeString)</span><br><span class="line">CTFANSWERCHANGED(TOBJECT Arg1)</span><br><span class="line">INITIALIZEWIZARD()</span><br><span class="line">NEXTBUTTONCLICK(...)</span><br><span class="line">PREPARETOINSTALL(...)</span><br></pre></td></tr></table></figure>
+
+<p>一眼丁真,鉴定<code>VERIFYCTFANSWERS</code>为核心科技:</p>
+<details>
+
+<summary>完整汇编(很长)</summary>
+
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br><span class="line">91</span><br><span class="line">92</span><br><span class="line">93</span><br><span class="line">94</span><br><span class="line">95</span><br><span class="line">96</span><br><span class="line">97</span><br><span class="line">98</span><br><span class="line">99</span><br><span class="line">100</span><br><span class="line">101</span><br><span class="line">102</span><br><span class="line">103</span><br><span class="line">104</span><br><span class="line">105</span><br><span class="line">106</span><br><span class="line">107</span><br><span class="line">108</span><br><span class="line">109</span><br><span class="line">110</span><br><span class="line">111</span><br><span class="line">112</span><br><span class="line">113</span><br><span class="line">114</span><br><span class="line">115</span><br><span class="line">116</span><br><span class="line">117</span><br><span class="line">118</span><br><span class="line">119</span><br><span class="line">120</span><br><span class="line">121</span><br><span class="line">122</span><br><span class="line">123</span><br><span class="line">124</span><br><span class="line">125</span><br><span class="line">126</span><br><span class="line">127</span><br><span class="line">128</span><br><span class="line">129</span><br><span class="line">130</span><br><span class="line">131</span><br><span class="line">132</span><br><span class="line">133</span><br><span class="line">134</span><br><span class="line">135</span><br><span class="line">136</span><br><span class="line">137</span><br><span class="line">138</span><br><span class="line">139</span><br><span class="line">140</span><br><span class="line">141</span><br><span class="line">142</span><br><span class="line">143</span><br><span class="line">144</span><br><span class="line">145</span><br><span class="line">146</span><br><span class="line">147</span><br><span class="line">148</span><br><span class="line">149</span><br><span class="line">150</span><br><span class="line">151</span><br><span class="line">152</span><br><span class="line">153</span><br><span class="line">154</span><br><span class="line">155</span><br><span class="line">156</span><br><span class="line">157</span><br><span class="line">158</span><br><span class="line">159</span><br><span class="line">160</span><br><span class="line">161</span><br><span class="line">162</span><br><span class="line">163</span><br><span class="line">164</span><br><span class="line">165</span><br><span class="line">166</span><br><span class="line">167</span><br><span class="line">168</span><br><span class="line">169</span><br><span class="line">170</span><br><span class="line">171</span><br><span class="line">172</span><br><span class="line">173</span><br><span class="line">174</span><br><span class="line">175</span><br><span class="line">176</span><br><span class="line">177</span><br><span class="line">178</span><br><span class="line">179</span><br><span class="line">180</span><br><span class="line">181</span><br><span class="line">182</span><br><span class="line">183</span><br><span class="line">184</span><br><span class="line">185</span><br><span class="line">186</span><br><span class="line">187</span><br><span class="line">188</span><br><span class="line">189</span><br><span class="line">190</span><br><span class="line">191</span><br><span class="line">192</span><br><span class="line">193</span><br><span class="line">194</span><br><span class="line">195</span><br><span class="line">196</span><br><span class="line">197</span><br><span class="line">198</span><br><span class="line">199</span><br><span class="line">200</span><br><span class="line">201</span><br><span class="line">202</span><br><span class="line">203</span><br><span class="line">204</span><br><span class="line">205</span><br><span class="line">206</span><br><span class="line">207</span><br><span class="line">208</span><br><span class="line">209</span><br><span class="line">210</span><br><span class="line">211</span><br><span class="line">212</span><br><span class="line">213</span><br><span class="line">214</span><br><span class="line">215</span><br><span class="line">216</span><br><span class="line">217</span><br><span class="line">218</span><br><span class="line">219</span><br><span class="line">220</span><br><span class="line">221</span><br><span class="line">222</span><br><span class="line">223</span><br><span class="line">224</span><br><span class="line">225</span><br><span class="line">226</span><br><span class="line">227</span><br><span class="line">228</span><br><span class="line">229</span><br><span class="line">230</span><br><span class="line">231</span><br><span class="line">232</span><br><span class="line">233</span><br></pre></td><td class="code"><pre><span class="line">.function(export) BOOLEAN VERIFYCTFANSWERS(__in TSTRINGS Arg1,__out UnicodeString_2 Arg2)</span><br><span class="line">	pushtype S32_2 ; StackCount = 1</span><br><span class="line">	pushtype S32_2 ; StackCount = 2</span><br><span class="line">	pushtype S32_2 ; StackCount = 3</span><br><span class="line">	pushtype S32_2 ; StackCount = 4</span><br><span class="line">	pushtype S32_2 ; StackCount = 5</span><br><span class="line">	pushtype S32_2 ; StackCount = 6</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 7</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 8</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 9</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 10</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 11</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 12</span><br><span class="line">	assign RetVal, BOOLEAN(0)</span><br><span class="line">	assign Arg2, UnicodeString_3(&quot;&quot;)</span><br><span class="line">	pushtype BOOLEAN ; StackCount = 13</span><br><span class="line">	pushtype S32_2 ; StackCount = 14</span><br><span class="line">	pushtype TSTRINGS ; StackCount = 15</span><br><span class="line">	assign Var15, Arg1</span><br><span class="line">	pushvar Var14 ; StackCount = 16</span><br><span class="line">	call TSTRINGS-&gt;COUNT</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	ne Var13, Var14, S32_2(1000)</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	sfz Var13</span><br><span class="line">	pop ; StackCount = 12</span><br><span class="line">	jf loc_a2</span><br><span class="line">	ret</span><br><span class="line">loc_a2:</span><br><span class="line">	assign Var9, UnicodeString_3(&quot;50b319f60d6989a04e2925e7ba096c30438e9dff3d2925f8&quot;)</span><br><span class="line">	pushtype String_3 ; StackCount = 13</span><br><span class="line">	pushtype UnicodeString_3 ; StackCount = 14</span><br><span class="line">	assign Var14, UnicodeString_3(&quot;SVF-TP67:&quot;)</span><br><span class="line">	add Var14, Var9</span><br><span class="line">	assign Var13, Var14</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	pushvar Var10 ; StackCount = 14</span><br><span class="line">	call GETSHA256OFSTRING</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	pop ; StackCount = 12</span><br><span class="line">	assign Var1, S32_2(0)</span><br><span class="line">	pushtype BOOLEAN ; StackCount = 13</span><br><span class="line">loc_175:</span><br><span class="line">	le Var13, Var1, S32_2(99)</span><br><span class="line">	jz loc_659, Var13</span><br><span class="line">	pushtype Pointer ; StackCount = 14</span><br><span class="line">	setptr Var14, Var8</span><br><span class="line">	pushtype Pointer ; StackCount = 15</span><br><span class="line">	setptr Var15, Var7</span><br><span class="line">	pushtype S32_2 ; StackCount = 16</span><br><span class="line">	assign Var16, Var1</span><br><span class="line">	call READCTFBLOCK</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	assign Var11, UnicodeString_3(&quot;&quot;)</span><br><span class="line">	assign Var2, S32_2(0)</span><br><span class="line">	pushtype BOOLEAN ; StackCount = 14</span><br><span class="line">loc_1ef:</span><br><span class="line">	le Var14, Var2, S32_2(9)</span><br><span class="line">	jz loc_42c, Var14</span><br><span class="line">	assign Var3, Var1</span><br><span class="line">	mul Var3, S32_2(10)</span><br><span class="line">	add Var3, Var2</span><br><span class="line">	assign Var4, S32_2(1363871402)</span><br><span class="line">	pushtype S32_2 ; StackCount = 15</span><br><span class="line">	assign Var15, Var3</span><br><span class="line">	add Var15, S32_2(1)</span><br><span class="line">	mul Var15, S32_2(1000003)</span><br><span class="line">	add Var15, S32_2(1267611)</span><br><span class="line">	xor Var4, Var15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 15</span><br><span class="line">	pushtype UnicodeString_3 ; StackCount = 16</span><br><span class="line">	assign Var16, WideChar_2(&quot;$&quot;)</span><br><span class="line">	pushtype String_2 ; StackCount = 17</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 18</span><br><span class="line">	pushtype S32_2 ; StackCount = 19</span><br><span class="line">	assign Var19, S32_2(8)</span><br><span class="line">	pushtype S32_2 ; StackCount = 20</span><br><span class="line">	assign Var20, Var2</span><br><span class="line">	mul Var20, S32_2(8)</span><br><span class="line">	add Var20, S32_2(1)</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 21</span><br><span class="line">	assign Var21, Var8</span><br><span class="line">	pushvar Var18 ; StackCount = 22</span><br><span class="line">	call COPY</span><br><span class="line">	pop ; StackCount = 21</span><br><span class="line">	pop ; StackCount = 20</span><br><span class="line">	pop ; StackCount = 19</span><br><span class="line">	pop ; StackCount = 18</span><br><span class="line">	assign Var17, Var18</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	add Var16, Var17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	assign Var15, Var16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pushvar Var5 ; StackCount = 16</span><br><span class="line">	call STRTOINT</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	xor Var5, Var4</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 15</span><br><span class="line">	pushtype S32_2 ; StackCount = 16</span><br><span class="line">	assign Var16, Var3</span><br><span class="line">	pushtype TSTRINGS ; StackCount = 17</span><br><span class="line">	assign Var17, Arg1</span><br><span class="line">	pushvar Var15 ; StackCount = 18</span><br><span class="line">	call TSTRINGS-&gt;STRINGS</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pushvar Var12 ; StackCount = 16</span><br><span class="line">	call TRIM</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	pushtype BOOLEAN ; StackCount = 15</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 16</span><br><span class="line">	pushtype S64 ; StackCount = 17</span><br><span class="line">	assign Var17, Var5</span><br><span class="line">	pushvar Var16 ; StackCount = 18</span><br><span class="line">	call INTTOSTR</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	ne Var15, Var12, Var16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	sfz Var15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	jf loc_3da</span><br><span class="line">	ret</span><br><span class="line">loc_3da:</span><br><span class="line">	pushtype UnicodeString_3 ; StackCount = 15</span><br><span class="line">	assign Var15, Var11</span><br><span class="line">	add Var15, Var12</span><br><span class="line">	assign Var11, Var15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	eq Var14, Var2, S32_2(2147483647)</span><br><span class="line">	jnz loc_42c, Var14</span><br><span class="line">	inc Var2</span><br><span class="line">	jump loc_1ef</span><br><span class="line">loc_42c:</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	assign Var6, Var1</span><br><span class="line">	mul Var6, S32_2(7)</span><br><span class="line">	pushtype S32_2 ; StackCount = 14</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 15</span><br><span class="line">	assign Var15, Var9</span><br><span class="line">	pushvar Var14 ; StackCount = 16</span><br><span class="line">	call LENGTH</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	mod Var6, Var14</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	pushtype String_3 ; StackCount = 14</span><br><span class="line">	pushtype UnicodeString_3 ; StackCount = 15</span><br><span class="line">	assign Var15, Var10</span><br><span class="line">	add Var15, WideChar_2(&quot;:&quot;)</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 16</span><br><span class="line">	pushtype S64 ; StackCount = 17</span><br><span class="line">	pushtype S32_2 ; StackCount = 18</span><br><span class="line">	assign Var18, Var1</span><br><span class="line">	add Var18, S32_2(1)</span><br><span class="line">	assign Var17, Var18</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	pushvar Var16 ; StackCount = 18</span><br><span class="line">	call INTTOSTR</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	add Var15, Var16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	add Var15, WideChar_2(&quot;:&quot;)</span><br><span class="line">	pushtype String_2 ; StackCount = 16</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 17</span><br><span class="line">	pushtype S32_2 ; StackCount = 18</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 19</span><br><span class="line">	assign Var19, Var9</span><br><span class="line">	pushvar Var18 ; StackCount = 20</span><br><span class="line">	call LENGTH</span><br><span class="line">	pop ; StackCount = 19</span><br><span class="line">	pop ; StackCount = 18</span><br><span class="line">	sub Var18, Var6</span><br><span class="line">	pushtype S32_2 ; StackCount = 19</span><br><span class="line">	assign Var19, Var6</span><br><span class="line">	add Var19, S32_2(1)</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 20</span><br><span class="line">	assign Var20, Var9</span><br><span class="line">	pushvar Var17 ; StackCount = 21</span><br><span class="line">	call COPY</span><br><span class="line">	pop ; StackCount = 20</span><br><span class="line">	pop ; StackCount = 19</span><br><span class="line">	pop ; StackCount = 18</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	assign Var16, Var17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	add Var15, Var16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	add Var15, WideChar_2(&quot;:&quot;)</span><br><span class="line">	add Var15, Var11</span><br><span class="line">	add Var15, WideChar_2(&quot;:&quot;)</span><br><span class="line">	pushtype String_2 ; StackCount = 16</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 17</span><br><span class="line">	pushtype S32_2 ; StackCount = 18</span><br><span class="line">	assign Var18, Var6</span><br><span class="line">	pushtype S32_2 ; StackCount = 19</span><br><span class="line">	assign Var19, S32_2(1)</span><br><span class="line">	pushtype UnicodeString_2 ; StackCount = 20</span><br><span class="line">	assign Var20, Var9</span><br><span class="line">	pushvar Var17 ; StackCount = 21</span><br><span class="line">	call COPY</span><br><span class="line">	pop ; StackCount = 20</span><br><span class="line">	pop ; StackCount = 19</span><br><span class="line">	pop ; StackCount = 18</span><br><span class="line">	pop ; StackCount = 17</span><br><span class="line">	assign Var16, Var17</span><br><span class="line">	pop ; StackCount = 16</span><br><span class="line">	add Var15, Var16</span><br><span class="line">	pop ; StackCount = 15</span><br><span class="line">	assign Var14, Var15</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	pushvar Var10 ; StackCount = 15</span><br><span class="line">	call GETSHA256OFSTRING</span><br><span class="line">	pop ; StackCount = 14</span><br><span class="line">	pop ; StackCount = 13</span><br><span class="line">	eq Var13, Var1, S32_2(2147483647)</span><br><span class="line">	jnz loc_659, Var13</span><br><span class="line">	inc Var1</span><br><span class="line">	jump loc_175</span><br><span class="line">loc_659:</span><br><span class="line">	pop ; StackCount = 12</span><br><span class="line">	assign Arg2, Var10</span><br><span class="line">	assign RetVal, BOOLEAN(1)</span><br><span class="line">	ret</span><br></pre></td></tr></table></figure>
+
+</details>
+
+<p>首先是外层逻辑:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">assign RetVal, BOOLEAN(0)          ; 默认失败</span><br><span class="line">assign Arg2, &quot;&quot;</span><br><span class="line">call TSTRINGS-&gt;COUNT               ; Arg1.Count</span><br><span class="line">ne Var13, Var14, 1000</span><br><span class="line">jf loc_a2 ; ret                    ; Count &lt;&gt; 1000 -&gt; 直接返回</span><br><span class="line">assign Var9, &quot;50b319f6...f8&quot;       ; 48 字符的盐</span><br><span class="line">... GetSHA256OfString(&quot;SVF-TP67:&quot;+Var9) -&gt; Var10</span><br><span class="line">assign Var1, 0</span><br><span class="line">loc_175:  le Var1, 99  jz loc_659   ; 外层 for i := 0..99</span><br><span class="line">    READCTFBLOCK(i, Var8, Var7)</span><br><span class="line">    assign Var11, &quot;&quot;</span><br><span class="line">    assign Var2, 0</span><br><span class="line">    loc_1ef: le Var2, 9  jz loc_42c ; 内层 for j := 0..9</span><br><span class="line">        ...</span><br><span class="line">    inc Var2</span><br><span class="line">inc Var1</span><br><span class="line">loc_659:  Arg2 := Var10 ; RetVal := 1</span><br></pre></td></tr></table></figure>
+
+<p>这是一个100*10次的循环.</p>
+<p>然后看内层:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><span class="line">assign Var3, Var1 ; mul 10 ; add Var2        →  k := i*10 + j</span><br><span class="line">assign Var4, 1363871402</span><br><span class="line">assign Var15, Var3 ; add 1 ; mul 1000003 ; add 1267611</span><br><span class="line">xor Var4, Var15                              →  mask := 1363871402 xor ((k+1)*1000003 + 1267611)</span><br><span class="line">assign Var16, &quot;$&quot; ; add Var16, Copy(Var8, j*8+1, 8)</span><br><span class="line">call STRTOINT                                →  v := StrToInt(&#x27;$&#x27; + 8位十六进制块)</span><br><span class="line">xor Var5, Var4                               →  v := v xor mask</span><br><span class="line">call TRIM(Strings[k])                        →  s := Trim(Answers[k])</span><br><span class="line">ne Var15, s, IntToStr(v)</span><br><span class="line">sfz Var15 ; jf continue ; ret                →  if s &lt;&gt; IntToStr(v) then Exit(False)</span><br><span class="line">add Var11, s                                 →  累加进这一组的字符串</span><br></pre></td></tr></table></figure>
+
+<p>得到答案公式:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">answer[k] := IntToStr(StrToInt(&#x27;$&#x27; + Copy(block, j*8+1, 8)) xor</span><br><span class="line">              (1363871402 xor ((k+1)*1000003 + 1267611)));</span><br></pre></td></tr></table></figure>
+
+<p>而内层结束后,又看到如下逻辑:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line">assign Var6, Var1 ; mul 7</span><br><span class="line">mod Var6, Length(Var9)                       →  m := (i*7) mod 48</span><br><span class="line">... Copy(Var9, ...) ...                      →  segA / segB</span><br><span class="line">Var15 := Var10 + &quot;:&quot; + IntToStr(Var1+1) + &quot;:&quot; + segA + &quot;:&quot; + Var11 + &quot;:&quot; + segB</span><br><span class="line">call GETSHA256OFSTRING</span><br><span class="line">assign Var10, Var15                          →  h := SHA256(...)</span><br></pre></td></tr></table></figure>
+
+<p>这是一个迭代hash,不断把上一轮的hash拼入下一轮.</p>
+<p>原始数据来自<code>READCTFBLOCK</code>,这是一堆if:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br></pre></td><td class="code"><pre><span class="line">.function(export) void READCTFBLOCK(__in S32_2 Arg1,__out UnicodeString_2 Arg2,__out UnicodeString_2 Arg3)</span><br><span class="line">	pushtype S32_2 ; StackCount = 1</span><br><span class="line">	assign Var1, Arg1</span><br><span class="line">	pushtype BOOLEAN ; StackCount = 2</span><br><span class="line">	eq Var2, S32_2(0), Var1</span><br><span class="line">	jz loc_197, Var2</span><br><span class="line">	assign Arg2, UnicodeString_3(&quot;D53C205BECFE280F66356584088F2DAFCC9E557D5BA91B4BE709EDD1E613E8BA52728B10AA1FDD66&quot;)</span><br><span class="line">	assign Arg3, UnicodeString_3(&quot;5585D12C500F07F755B9C510550AFBA9533BD56955D5336655AE9DFD522D65E753D6798D543844F2&quot;)</span><br><span class="line">	jump loc_96dd</span><br><span class="line">loc_197:</span><br><span class="line">	eq Var2, S32_2(1), Var1</span><br><span class="line">	jz loc_319, Var2</span><br><span class="line">	assign Arg2, UnicodeString_3(&quot;F3C0B84C6CDE174D866835017581C4F69A5C6A1680D4FCBCACEE85A384244141E9B72BFA0D63ED35&quot;)</span><br><span class="line">	assign Arg3, UnicodeString_3(&quot;55A214435248C8B053AC8CE5524E315E50FA935E50F6F542541333075267B7EB55E2988D53556700&quot;)</span><br><span class="line">	jump loc_96dd</span><br><span class="line">loc_319:</span><br><span class="line">	eq Var2, S32_2(2), Var1</span><br><span class="line">	jz loc_49b, Var2</span><br><span class="line">	assign Arg2, UnicodeString_3(&quot;976730905A7963C978E60731A1A89463C44FF893F62604B9732EA3FA5544701ECE6BA9B7F2A92374&quot;)</span><br><span class="line">	assign Arg3, UnicodeString_3(&quot;518805F7511DE2725278BF4651B80A0A53255D04522EC2BD52D0073A5183E607542C48765524EC70&quot;)</span><br><span class="line">	jump loc_96dd</span><br><span class="line">loc_49b:</span><br><span class="line">(下略)</span><br></pre></td></tr></table></figure>
+
+<p>就是根据输入的Arg1,填充Arg2与Arg3.</p>
+<p>还原完整逻辑:</p>
+<figure class="highlight pascal"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><span class="line"><span class="function"><span class="keyword">procedure</span> <span class="title">ReadCtfBlock</span><span class="params">(i: Integer; <span class="keyword">out</span> A, B: UnicodeString)</span>;</span></span><br><span class="line"><span class="keyword">begin</span></span><br><span class="line">  <span class="keyword">case</span> i <span class="keyword">of</span></span><br><span class="line">    <span class="number">0</span>:  <span class="keyword">begin</span> A := <span class="string">&#x27;D53C205B...&#x27;</span>; B := <span class="string">&#x27;5585D12C...&#x27;</span>; <span class="keyword">end</span>;</span><br><span class="line">    ...</span><br><span class="line">    <span class="number">99</span>: <span class="keyword">begin</span> A := <span class="string">&#x27;F0AB3670...&#x27;</span>; B := <span class="string">&#x27;6E748AE7...&#x27;</span>; <span class="keyword">end</span>;</span><br><span class="line">  <span class="keyword">end</span>;</span><br><span class="line"><span class="keyword">end</span>;</span><br><span class="line"></span><br><span class="line"><span class="function"><span class="keyword">function</span> <span class="title">VerifyCtfAnswers</span><span class="params">(Answers: TStrings; <span class="keyword">out</span> Password: UnicodeString)</span>:</span> Boolean;</span><br><span class="line"><span class="keyword">var</span></span><br><span class="line">  i, j, k, m: Integer;</span><br><span class="line">  A, B, s, acc, h: UnicodeString;</span><br><span class="line">  v: Int64;</span><br><span class="line"><span class="keyword">begin</span></span><br><span class="line">  Result := False;</span><br><span class="line">  Password := <span class="string">&#x27;&#x27;</span>;</span><br><span class="line">  <span class="keyword">if</span> Answers.Count &lt;&gt; <span class="number">1000</span> <span class="keyword">then</span> <span class="keyword">Exit</span>;</span><br><span class="line">  h := Sha256(<span class="string">&#x27;SVF-TP67:&#x27;</span> + SALT);</span><br><span class="line">  <span class="keyword">for</span> i := <span class="number">0</span> <span class="keyword">to</span> <span class="number">99</span> <span class="keyword">do</span> <span class="keyword">begin</span></span><br><span class="line">    ReadCtfBlock(i, A, B);</span><br><span class="line">    acc := <span class="string">&#x27;&#x27;</span>;</span><br><span class="line">    <span class="keyword">for</span> j := <span class="number">0</span> <span class="keyword">to</span> <span class="number">9</span> <span class="keyword">do</span> <span class="keyword">begin</span></span><br><span class="line">      k := i * <span class="number">10</span> + j;</span><br><span class="line">      v := StrToInt(<span class="string">&#x27;$&#x27;</span> + Copy(B, j*<span class="number">8</span>+<span class="number">1</span>, <span class="number">8</span>))</span><br><span class="line">           xor (<span class="number">1363871402</span> xor ((k+<span class="number">1</span>)*<span class="number">1000003</span> + <span class="number">1267611</span>));</span><br><span class="line">      <span class="keyword">if</span> Trim(Answers[k]) &lt;&gt; IntToStr(v) <span class="keyword">then</span></span><br><span class="line">        <span class="keyword">Exit</span>;</span><br><span class="line">      acc := acc + Trim(Answers[k]);</span><br><span class="line">    <span class="keyword">end</span>;</span><br><span class="line">    m := (i * <span class="number">7</span>) <span class="keyword">mod</span> Length(SALT);</span><br><span class="line">    h := Sha256(h + <span class="string">&#x27;:&#x27;</span> + IntToStr(i+<span class="number">1</span>) + <span class="string">&#x27;:&#x27;</span> +</span><br><span class="line">                Copy(SALT, m+<span class="number">1</span>, Length(SALT)-m) + <span class="string">&#x27;:&#x27;</span> +</span><br><span class="line">                acc + <span class="string">&#x27;:&#x27;</span> +</span><br><span class="line">                Copy(SALT, <span class="number">1</span>, m));</span><br><span class="line">  <span class="keyword">end</span>;</span><br><span class="line"></span><br><span class="line">  Password := h;</span><br><span class="line">  Result := True;</span><br><span class="line"><span class="keyword">end</span>;</span><br></pre></td></tr></table></figure>
+
+<p><code>VERIFYCTFANSWER</code>不仅会校验我们的答案,还会生成实际送入<code>Inno Setup</code>的<code>XChaCha20</code>的密钥.</p>
+<p>不过我们不需要去复原那个解密过程,只需要把Answers算出来就好.</p>
+<p>于是可以写出用于生成Answers的exp脚本<sup class="fn-ref" id="fnref4"><a href="#fn4">4</a></sup>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">#!/usr/bin/env python3</span></span><br><span class="line"><span class="comment"># -*- coding: utf-8 -*-</span></span><br><span class="line"><span class="keyword">import</span> re</span><br><span class="line"><span class="keyword">import</span> sys</span><br><span class="line"></span><br><span class="line">SEED, MUL, ADD = <span class="number">1363871402</span>, <span class="number">1000003</span>, <span class="number">1267611</span></span><br><span class="line">M32 = <span class="number">0xFFFFFFFF</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">parse_blocks</span>(<span class="params">txt_path</span>):</span><br><span class="line">    src = <span class="built_in">open</span>(txt_path, encoding=<span class="string">&quot;utf-8&quot;</span>, errors=<span class="string">&quot;replace&quot;</span>).read()</span><br><span class="line">    start = src.index(<span class="string">&quot;.function(export) void READCTFBLOCK&quot;</span>)</span><br><span class="line">    end = src.index(<span class="string">&quot;.function(export) BOOLEAN VERIFYCTFANSWERS&quot;</span>)</span><br><span class="line">    body = src[start:end]</span><br><span class="line">    pairs = re.findall(</span><br><span class="line">        <span class="string">r&#x27;assign Arg2,\s*UnicodeString_3\(&quot;([0-9A-Fa-f]+)&quot;\)\s*\n\s*&#x27;</span></span><br><span class="line">        <span class="string">r&#x27;assign Arg3,\s*UnicodeString_3\(&quot;([0-9A-Fa-f]+)&quot;\)&#x27;</span>,</span><br><span class="line">        body,</span><br><span class="line">    )</span><br><span class="line">    <span class="keyword">return</span> pairs</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">build_answers</span>(<span class="params">pairs</span>):</span><br><span class="line">    answers = []</span><br><span class="line">    <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">100</span>):</span><br><span class="line">        encoded = pairs[i][<span class="number">1</span>]</span><br><span class="line">        <span class="keyword">for</span> j <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">            k = i * <span class="number">10</span> + j</span><br><span class="line">            mask = SEED ^ (((k + <span class="number">1</span>) * MUL + ADD) &amp; M32)</span><br><span class="line">            answers.append(<span class="built_in">int</span>(encoded[j * <span class="number">8</span>:(j + <span class="number">1</span>) * <span class="number">8</span>], <span class="number">16</span>) ^ mask)</span><br><span class="line">    <span class="keyword">return</span> answers</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">main</span>():</span><br><span class="line">    txt = <span class="string">&quot;CompiledCode.txt&quot;</span></span><br><span class="line">    out = <span class="string">&quot;answers.txt&quot;</span></span><br><span class="line"></span><br><span class="line">    answers = build_answers(parse_blocks(txt))</span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">len</span>(answers) == <span class="number">1000</span></span><br><span class="line">    <span class="keyword">assert</span> <span class="built_in">all</span>(<span class="number">10_000_000</span> &lt;= v &lt;= <span class="number">99_999_999</span> <span class="keyword">for</span> v <span class="keyword">in</span> answers)</span><br><span class="line"></span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(out, <span class="string">&quot;w&quot;</span>, encoding=<span class="string">&quot;ascii&quot;</span>, newline=<span class="string">&quot;\r\n&quot;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        <span class="keyword">for</span> v <span class="keyword">in</span> answers:</span><br><span class="line">            f.write(<span class="string">f&quot;<span class="subst">&#123;v&#125;</span>\n&quot;</span>)</span><br><span class="line"></span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p>将生成的<code>answer.txt</code>全选复制,丢到输入框,按下Next:</p>
+<p><img src="answer.png" alt="安装过程完成" title="做出回答!"></p>
+<p>安装成功,在安装目录下找到<code>flag.txt</code>:</p>
+<p><code>AosumiCTF{VJBHG-HSVYF-BU0YZ-P6FGZ-HDI2U}</code></p>
+<p>在出题人的神秘网站输入兑换码,我们便拿到了这个学习版的src.</p>
+<p><img src="file.png" alt="svflat1601src.zip" title="神秘src"></p>
+<p>以及作者的祝贺:</p>
+<p><img src="win.png" alt="CTF出题人的祝贺" title="We are the champion~"></p>
+<p>巨龙的巢穴又添一件宝物,赛博囤积癖更重了呢(</p>
+
+<section class="footnotes"><ol>
+<li id="fn1"><p>很遗憾因为这是学习版资源并且Kanru Hua is watching you,我必须gatekeep一下. <a class="fn-backref" href="#fnref1" aria-label="back">↩</a></p></li>
+<li id="fn2"><p>其实有开源工具,不过我用的是这个学习版. <a class="fn-backref" href="#fnref2" aria-label="back">↩</a></p></li>
+<li id="fn3"><p>你可能注意到<code>PasswordTest</code>等是注释的,这是<code>innoup</code>的推测.这些字段是编译器生成并写在header中的,不在原始<code>.iss</code>中. <a class="fn-backref" href="#fnref3" aria-label="back">↩</a></p></li>
+<li id="fn4"><p>过程并没有这么一帆风顺,因为Pascal是从右向左压栈的,溜溜梅<sup class="fn-ref" id="fnref5"><a href="#fn5">5</a></sup>读错了参数顺序. <a class="fn-backref" href="#fnref4" aria-label="back">↩</a></p></li>
+<li id="fn5"><p>虽然我也没读对就是了( <a class="fn-backref" href="#fnref5" aria-label="back">↩</a></p></li>
+</ol></section>
+      </div>
+    </div>
+    
+    <aside class="toc-rail" aria-label="目录">
+      <div class="toc-card">
+        <div class="toc-head">目录</div>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BD%A0%E6%88%90%E5%8A%9F%E5%BC%95%E8%B5%B7%E4%BA%86%E6%88%91%E7%9A%84%E6%B3%A8%E6%84%8F"><span class="toc-text">你成功引起了我的注意</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%8B%BF%E7%9D%80%E6%89%8B%E6%9C%BA%E6%89%BE%E6%89%8B%E6%9C%BA"><span class="toc-text">拿着手机找手机</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%A5%9E%E5%8A%9B"><span class="toc-text">溜溜梅神力</span></a></li></ol>
+      </div>
+    </aside>
+    
+  </div>
+
+  <footer class="post-foot">
+    <div class="post-nav">
+      
+      
+      <a class="post-nav-link is-next" href="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">纳米采音-All You Need Is Matching Pursuit</span>
+      </a>
+      
+    </div>
+    
+    <a class="back-link" href="/articles/">← 文章</a>
+    
+  </footer>
+</article>
+
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 MathTangent</span>
+      
+      <span class="footer-dot">·</span>
+      <span class="footer-powered">由 Hexo + term 驱动</span>
+      
+      
+    </div>
+    <div class="footer-right">
+      
+      <a class="footer-link" href="/archives/">归档</a>
+      
+      <button class="footer-top" type="button" data-to-top aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/term.js" defer></script>
+
+</body>
+</html>
