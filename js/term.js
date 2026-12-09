@@ -498,6 +498,15 @@
       if (entries[i].el.getBoundingClientRect().top <= line) active = entries[i];
     }
 
+    // A last section shorter than the viewport can never cross the reading
+    // line: the page runs out of scroll first. At the bottom, the last heading
+    // is by definition the one being read.
+    var doc = document.documentElement;
+    if (doc.scrollHeight > window.innerHeight + 4 &&
+        window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
+      active = entries[entries.length - 1];
+    }
+
     tocState.links.forEach(function (link) {
       link.classList.remove('is-active', 'is-ancestor');
     });

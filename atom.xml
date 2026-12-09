@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <author>
+    <name>MathTangent</name>
+  </author>
+  <generator uri="https://hexo.io/">Hexo</generator>
+  <icon>https://redleaf1221.github.io/images/favicon.svg</icon>
+  <id>https://redleaf1221.github.io/</id>
+  <link href="https://redleaf1221.github.io/" rel="alternate"/>
+  <link href="https://redleaf1221.github.io/atom.xml" rel="self"/>
+  <rights>All rights reserved 2026, MathTangent</rights>
+  <title>MathTangent's Blog</title>
+  <updated>2026-11-28T04:18:58.000Z</updated>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <id>https://redleaf1221.github.io/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/</id>
+    <link href="https://redleaf1221.github.io/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/"/>
+    <published>2026-11-28T04:18:58.000Z</published>
+    <summary>学习版资源当然要用来学习!</summary>
+    <title>野生的reverse题目与Inno Setup逆向</title>
+    <updated>2026-11-28T04:18:58.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="ai" scheme="https://redleaf1221.github.io/tags/ai/"/>
+    <category term="sh1t" scheme="https://redleaf1221.github.io/tags/sh1t/"/>
+    <id>https://redleaf1221.github.io/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/</id>
+    <link href="https://redleaf1221.github.io/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/"/>
+    <published>2026-11-13T10:36:12.000Z</published>
+    <summary>DSP好啊,DSP得学.</summary>
+    <title>纳米采音-All You Need Is Matching Pursuit</title>
+    <updated>2026-11-13T10:36:12.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <id>https://redleaf1221.github.io/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/</id>
+    <link href="https://redleaf1221.github.io/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/"/>
+    <published>2026-10-27T02:17:37.000Z</published>
+    <summary>IDA Pro 9.3的IDAPython不认识conda环境,这是它的dll发生的变化.</summary>
+    <title>[琵琶曲]IDAPython(9.3) vs Conda</title>
+    <updated>2026-10-27T03:47:41.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <category term="crypto" scheme="https://redleaf1221.github.io/tags/crypto/"/>
+    <category term="misc" scheme="https://redleaf1221.github.io/tags/misc/"/>
+    <category term="ai" scheme="https://redleaf1221.github.io/tags/ai/"/>
+    <category term="pwn" scheme="https://redleaf1221.github.io/tags/pwn/"/>
+    <category term="web" scheme="https://redleaf1221.github.io/tags/web/"/>
+    <id>https://redleaf1221.github.io/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/</id>
+    <link href="https://redleaf1221.github.io/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/"/>
+    <published>2026-10-26T11:20:18.000Z</published>
+    <summary>我用溜溜梅肘了新生赛.</summary>
+    <title>TSCTF-J 2026重生之我有溜溜梅系统</title>
+    <updated>2026-10-26T11:20:18.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="sh1t" scheme="https://redleaf1221.github.io/tags/sh1t/"/>
+    <id>https://redleaf1221.github.io/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/</id>
+    <link href="https://redleaf1221.github.io/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/"/>
+    <published>2026-10-26T09:23:16.000Z</published>
+    <summary>没人能getshell的网站完成了,等等,原来主页上有个shell?</summary>
+    <title>严肃搭建blog中</title>
+    <updated>2026-10-27T02:03:09.000Z</updated>
+  </entry>
+</feed>
