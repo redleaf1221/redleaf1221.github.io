@@ -10,7 +10,33 @@
   <link href="https://redleaf1221.github.io/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, MathTangent</rights>
   <title>MathTangent's Blog</title>
-  <updated>2026-11-28T04:18:58.000Z</updated>
+  <updated>2026-12-13T12:38:27.000Z</updated>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <category term="python" scheme="https://redleaf1221.github.io/tags/python/"/>
+    <id>https://redleaf1221.github.io/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/</id>
+    <link href="https://redleaf1221.github.io/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/"/>
+    <published>2026-12-13T12:38:27.000Z</published>
+    <summary>当你凝视f_locals时,f_locals也在凝视你.</summary>
+    <title>f_locals与你:量子力学入门</title>
+    <updated>2026-12-13T12:38:27.000Z</updated>
+  </entry>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <category term="python" scheme="https://redleaf1221.github.io/tags/python/"/>
+    <id>https://redleaf1221.github.io/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/</id>
+    <link href="https://redleaf1221.github.io/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/"/>
+    <published>2026-12-12T10:41:29.000Z</published>
+    <summary>离奇程度与撞大运程度堪比钟离假死.</summary>
+    <title>PTA工具箱逆向-Cython与tracing</title>
+    <updated>2026-12-13T13:12:10.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>MathTangent</name>
@@ -58,6 +84,7 @@
     <category term="ai" scheme="https://redleaf1221.github.io/tags/ai/"/>
     <category term="pwn" scheme="https://redleaf1221.github.io/tags/pwn/"/>
     <category term="web" scheme="https://redleaf1221.github.io/tags/web/"/>
+    <category term="python" scheme="https://redleaf1221.github.io/tags/python/"/>
     <id>https://redleaf1221.github.io/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/</id>
     <link href="https://redleaf1221.github.io/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/"/>
     <published>2026-10-26T11:20:18.000Z</published>

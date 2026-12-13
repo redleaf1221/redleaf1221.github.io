@@ -1141,6 +1141,12 @@ body.no-tabs { --tabbar-h: 0px; }
 .post-body h3 { font-size: 1.16em; margin: 1.9em 0 0.6em; }
 .post-body h4 { font-size: 1.03em; margin: 1.6em 0 0.5em; color: var(--fg-muted); }
 
+/* a TOC jump should land the heading below the sticky bars, not behind them
+   (and above the reading line the scrollspy uses) */
+.post-body h2,
+.post-body h3,
+.post-body h4 { scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 2px); }
+
 .post-body p { margin: 0 0 1.15em; }
 
 .post-body a {
@@ -1187,6 +1193,8 @@ sup.fn-ref a {
   background: var(--accent-soft);
   text-decoration: none;
 }
+/* the number lives in an attribute, not in the text (see scripts/footnotes.js) */
+sup.fn-ref a::before { content: attr(data-n); }
 sup.fn-ref a:hover { color: var(--bg); background: var(--accent); }
 
 .post-body .footnotes {

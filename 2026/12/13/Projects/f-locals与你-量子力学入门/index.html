@@ -1,0 +1,474 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>f_locals与你:量子力学入门 · MathTangent&#39;s Blog</title>
+
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://redleaf1221.github.io/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="f_locals与你:量子力学入门 · MathTangent&#39;s Blog">
+<meta property="og:site_name" content="MathTangent&#39;s Blog">
+<meta property="og:url" content="https://redleaf1221.github.io/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/">
+<meta property="article:published_time" content="2026-12-13T12:38:27.000Z">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/term.css">
+<style>:root{--accent: #5ad1c8;}</style>
+<script>
+  (function () {
+    try {
+      var stored = window.localStorage.getItem('term-theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+    } catch (e) { /* no-op */ }
+  })();
+</script>
+<meta name="generator" content="Hexo 8.1.2">
+
+<link rel="alternate" href="/atom.xml" title="MathTangent's Blog" type="application/atom+xml">
+</head>
+<body class="t-post" data-home-title="首页" data-close-label="关闭" data-page-kind="post">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="全部文章" aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+
+    </button>
+
+    <a class="brand" href="/">
+      
+      <img class="brand-avatar" src="/icon.jpg" alt="" width="30" height="30" loading="lazy">
+      
+      <span class="brand-name">MathTangent&#39;s Blog</span>
+    </a>
+
+    <nav class="site-nav" data-nav>
+      
+      <a class="nav-link is-active" href="/articles/" data-nav-key="articles">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+        <span class="nav-text">文章</span>
+      </a>
+      
+      <a class="nav-link" href="/friends/" data-nav-key="friends">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16 6.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17.6 14.4c1.9.5 3.1 2.1 3.1 4.2"/></svg>
+
+
+        <span class="nav-text">友链</span>
+      </a>
+      
+      <a class="nav-link" href="/about/" data-nav-key="about">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/></svg>
+
+
+        <span class="nav-text">关于</span>
+      </a>
+      
+    </nav>
+  </div>
+
+  <div class="topbar-right">
+    
+    <a class="icon-btn" href="https://www.github.com/redleaf1221" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4 4 0 0 0-1.2-3.1c3.9-.4 5.2-2.6 5.2-5.6a5.5 5.5 0 0 0-1.5-3.8 4.7 4.7 0 0 0-.1-3.6s-1.1-.3-3.6 1.3a13 13 0 0 0-6.6 0C4.7 1.6 3.6 1.9 3.6 1.9a4.7 4.7 0 0 0-.1 3.6A5.5 5.5 0 0 0 2 9.3c0 3 1.3 5.2 5.2 5.6A4 4 0 0 0 6 17.7V22"/><path d="M9 19c-2.5.8-3-1.5-4.5-2"/></svg>
+    </a>
+    
+    
+    <a class="icon-btn" href="/atom.xml" aria-label="RSS" title="RSS">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.2"><path d="M5 4a15 15 0 0 1 15 15"/><path d="M5 10a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg>
+
+
+    </a>
+    
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+      
+
+<svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+
+
+      
+
+<svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+
+
+    </button>
+  </div>
+</header>
+
+
+    <div class="app-body">
+      
+<aside class="sidebar" data-sidebar aria-label="全部文章">
+  <a class="sidebar-head" href="/articles/" data-path="/articles/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+
+
+    <span class="sidebar-title">全部文章</span>
+    <span class="sidebar-total">7</span>
+  </a>
+
+  <a class="sidebar-head sidebar-alt" href="/tags/" data-path="/tags/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 13.3 13 20.7a2 2 0 0 1-2.8 0L3 13.5V3.9h9.6l7.8 7.8a1.6 1.6 0 0 1 0 1.6z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg>
+
+
+    <span class="sidebar-title">按标签检索</span>
+    <span class="sidebar-total">8</span>
+  </a>
+
+  <label class="sidebar-search">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4.5 4.5"/></svg>
+
+
+    <input type="search" placeholder="搜索文章…" data-search autocomplete="off" spellcheck="false">
+  </label>
+
+  
+  <nav class="sidebar-nav" data-sidebar-nav>
+    <ul class="tree tree-root">
+  
+  <li class="tree-node is-collapsed" data-tree-key="CTF">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">CTF</span>
+      <span class="tree-count">2</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" data-post-path="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" title="野生的reverse题目与Inno Setup逆向">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">野生的reverse题目与Inno Setup逆向</span>
+  <time class="tree-post-date" datetime="2026-11-28T04:18:58.000Z">2026-11-28</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" data-post-path="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" title="TSCTF-J 2026重生之我有溜溜梅系统">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">TSCTF-J 2026重生之我有溜溜梅系统</span>
+  <time class="tree-post-date" datetime="2026-10-26T11:20:18.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="Projects">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">Projects</span>
+      <span class="tree-count">4</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" data-post-path="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" title="f_locals与你:量子力学入门">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">f_locals与你:量子力学入门</span>
+  <time class="tree-post-date" datetime="2026-12-13T12:38:27.000Z">2026-12-13</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" data-post-path="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" title="PTA工具箱逆向-Cython与tracing">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">PTA工具箱逆向-Cython与tracing</span>
+  <time class="tree-post-date" datetime="2026-12-12T10:41:29.000Z">2026-12-12</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" data-post-path="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" title="纳米采音-All You Need Is Matching Pursuit">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">纳米采音-All You Need Is Matching Pursuit</span>
+  <time class="tree-post-date" datetime="2026-11-13T10:36:12.000Z">2026-11-13</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" data-post-path="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" title="[琵琶曲]IDAPython(9.3) vs Conda">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">[琵琶曲]IDAPython(9.3) vs Conda</span>
+  <time class="tree-post-date" datetime="2026-10-27T02:17:37.000Z">2026-10-27</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="sh1t">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">sh1t</span>
+      <span class="tree-count">1</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" data-post-path="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" title="严肃搭建blog中">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">严肃搭建blog中</span>
+  <time class="tree-post-date" datetime="2026-10-26T09:23:16.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  
+</ul>
+
+  </nav>
+  
+
+  <div class="sidebar-foot">
+    <a class="sidebar-foot-link" href="/archives/">归档</a>
+  </div>
+</aside>
+
+      <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+      <div class="content-col">
+        
+<div class="tabbar" data-tabbar>
+  <div class="tabbar-track" data-tabs>
+    
+    <div class="tab is-active" data-tab data-tab-path="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/">
+      <a class="tab-link" href="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" data-tab-link>
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-title">f_locals与你:量子力学入门</span>
+      </a>
+      <button class="tab-close" type="button" data-tab-close aria-label="关闭">×</button>
+    </div>
+    
+  </div>
+</div>
+
+        <main class="content" id="main" data-tab-pane data-page-kind="post" data-tab-title="f_locals与你:量子力学入门">
+          
+<article class="post">
+  <nav class="crumbs">
+    <a href="/articles/">文章</a>
+    
+    <span class="crumb-sep">/</span><span class="crumb-current">Projects</span>
+    
+  </nav>
+
+  <header class="post-head">
+    <h1 class="post-title">f_locals与你:量子力学入门</h1>
+    <div class="post-meta">
+      <span class="meta-item">发布于 <time datetime="2026-12-13T12:38:27.000Z">2026-12-13</time></span>
+      
+      <span class="meta-item">约 5 分钟</span>
+    </div>
+    
+    <div class="post-tags">
+      <a class="chip chip-tag" href="/tags/reverse/">#reverse</a><a class="chip chip-tag" href="/tags/python/">#python</a>
+    </div>
+    
+  </header>
+
+  <div class="article-grid has-toc">
+    <div class="post-main">
+      
+      <div class="post-lead"><p>当你凝视f_locals时,f_locals也在凝视你.</p>
+</div>
+      
+      <div class="post-body" id="post-body">
+        <h2 id="f-locals的量子力学"><a href="#f-locals的量子力学" class="headerlink" title="f_locals的量子力学"></a>f_locals的量子力学</h2><p>在<a href="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" title="PTA工具箱逆向-Cython与tracing">PTA工具箱逆向-Cython与tracing</a>中,我提到了<code>proxy_tracer</code>初期的一个神秘bug.</p>
+<p>当你想要读取<code>f_locals</code>进行一个路径,行号,类&#x2F;函数名及局部变量的提取时:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">numba\core\typing\old_builtins.py:294: RuntimeWarning: assigning None to unbound local &#x27;op&#x27;</span><br><span class="line">numba\core\typing\old_builtins.py:294: RuntimeWarning: assigning None to unbound local &#x27;op2&#x27;</span><br><span class="line">......</span><br><span class="line">  File &quot;numba\core\typing\old_builtins.py&quot;, line 294, in BitwiseShiftOperation</span><br><span class="line">TypeError: &#x27;&gt;&#x27; not supported between instances of &#x27;Integer&#x27; and &#x27;NoneType&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>numba在导入阶段就暴毙了,发生了什么?半年前,写<code>proxy_tracer</code>的<code>Gemini 3.1 Pro</code>将其解释为:</p>
+<blockquote>
+<p>直接读取frame.f_locals会触发CPython底层机制,将这些未初始化的变量强行赋值为None(并抛出你看到的RuntimeWarning: assigning None to unbound local ‘ty’),这直接破坏了Numba内部依靠”未绑定变量”进行的类型推导和逻辑判断.</p>
+</blockquote>
+<p>并引入了filter机制,强行过滤掉numba等模块,禁止读取它们的<code>f_locals</code>.</p>
+<p>这个解释准确吗?并不.现在,让我们揭开神秘的面纱.</p>
+<p>检查<code>old_builtins.py</code>的字节码:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><span class="line">code &#x27;BitwiseShiftOperation&#x27; firstlineno=284</span><br><span class="line">  names=(&#x27;...&#x27;, &#x27;sorted&#x27;, &#x27;types&#x27;, &#x27;signed_domain&#x27;, &#x27;uint64&#x27;, &#x27;int64&#x27;, &#x27;signature&#x27;, &#x27;max&#x27;, &#x27;intp&#x27;, &#x27;cases&#x27;, ...)</span><br><span class="line">  varnames=(&#x27;.0&#x27;, &#x27;op&#x27;, &#x27;op2&#x27;, &#x27;types&#x27;, &#x27;signature&#x27;, &#x27;max&#x27;)</span><br><span class="line"></span><br><span class="line">  L295  LOAD_NAME   sorted</span><br><span class="line">  L295  LOAD_NAME   types ; LOAD_ATTR signed_domain</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  .0</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  op</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  op2</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  types</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  signature</span><br><span class="line">  L294  LOAD_FAST_AND_CLEAR  max</span><br><span class="line">  ...</span><br><span class="line">  L295  FOR_ITER</span><br><span class="line">  L296  STORE_FAST  op2</span><br><span class="line">  L294  LOAD_GLOBAL NULL + signature</span><br><span class="line">  L294  LOAD_GLOBAL NULL + max</span><br><span class="line">  L294  ... CALL</span><br><span class="line">  L294  STORE_NAME  cases</span><br><span class="line">  L294  STORE_FAST  types / signature / max / op2 / op / .0   # 恢复</span><br></pre></td></tr></table></figure>
+
+<p>对应的源码:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">class</span> <span class="title class_">BitwiseShiftOperation</span>(<span class="title class_ inherited__">ConcreteTemplate</span>):</span><br><span class="line">    cases = [signature(<span class="built_in">max</span>(op, types.intp), op, op2)</span><br><span class="line">             <span class="keyword">for</span> op <span class="keyword">in</span> <span class="built_in">sorted</span>(types.signed_domain)</span><br><span class="line">             <span class="keyword">for</span> op2 <span class="keyword">in</span> (types.uint64, types.int64)]</span><br></pre></td></tr></table></figure>
+
+<p>这是Python 3.12引入的<a target="_blank" rel="noopener" href="https://peps.python.org/pep-0709/">PEP 709 - 内联推导式</a>,也就是对于一个列表推导式,不再新开一个函数帧,而是直接在原有的帧内运行.</p>
+<p>op在这个帧的fast-locals槽位,进来先<code>LOAD_FAST_AND_CLEAR</code>把槽位清成NULL(未绑定),出去再<code>STORE_FAST</code>恢复.</p>
+<p>看环境,这是在一个类体帧内,也就是</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">class C:</span><br><span class="line">    y = 10</span><br><span class="line">    z = [i for i in range(3)]</span><br></pre></td></tr></table></figure>
+
+<p>里后两行的运行环境.</p>
+<p>执行<code>class C:</code>时,CPython大致做的是:</p>
+<ol>
+<li><p>调用__build_class__.</p>
+</li>
+<li><p>创建一个临时命名空间ns&#x3D;{}.</p>
+</li>
+<li><p>在这个ns里执行类体代码,类体帧的<code>frame-&gt;f_locals</code>就是ns.</p>
+</li>
+<li><p>把ns交给元类创建类C.</p>
+</li>
+</ol>
+<p>所以op&#x2F;op2一定不能泄露到<code>f_locals</code>中,否则会直接导致类创建出错.PEP 709需要保持原语义,于是CPython在<code>!_PyST_IsFunctionLike</code>的作用域内,也就是类体帧与模块帧内,为推导式变量打上<code>CO_FAST_HIDDEN</code>标志.</p>
+<p>这个标志影响很多位置,总之op永远也不会出现在<code>frame-&gt;f_locals</code>中.</p>
+<p>那么读取<code>frame.f_locals</code>与隐藏槽位又有什么关系呢?让我们来看<code>_PyFrame_GetLocals</code>的调用:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* frame.f_locals的getter, Python 里一句frame.f_locals走这里 */</span></span><br><span class="line">PyObject *locals = _PyFrame_GetLocals(f-&gt;f_frame, <span class="number">1</span>); <span class="comment">/* include_hidden = 1 */</span></span><br><span class="line"><span class="keyword">if</span> (locals) &#123; f-&gt;f_fast_as_locals = <span class="number">1</span>; &#125;</span><br></pre></td></tr></table></figure>
+
+<p>在CPython 3.12中,读取<code>frame.f_locals</code>时,返回的字典实际上是一个构造出的副本,特意设置了<code>include_hidden = 1</code>来包含隐藏槽位.这个只影响你看到什么,不影响bug.但它同时会设置<code>f_fast_as_locals</code>为1.</p>
+<p>bug的核心:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Python/sysmodule.c sys.settrace的call_trampoline*/</span></span><br><span class="line">PyObject *result = _PyObject_FastCallTstate(..., callback, ...); <span class="comment">// 调trace函数,我们在这里读取f_locals</span></span><br><span class="line">PyFrame_LocalsToFast(frame, <span class="number">1</span>); <span class="comment">// 回灌fast-local,clear = 1</span></span><br></pre></td></tr></table></figure>
+
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* PyFrame_LocalsToFast */</span></span><br><span class="line"><span class="keyword">if</span> (f &amp;&amp; f-&gt;f_fast_as_locals &amp;&amp; _PyFrame_GetState(f) != FRAME_CLEARED) &#123;</span><br><span class="line">    _PyFrame_LocalsToFast(f-&gt;f_frame, clear);</span><br><span class="line">    f-&gt;f_fast_as_locals = <span class="number">0</span>;</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>回调中读取<code>f_locals</code>,会导致<code>f_fast_as_locals</code>被设置为1,于是<code>PyFrame_LocalsToFast</code>生效,将<code>f_locals</code>回灌到fast-locals槽位.</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment">/* Objects/frameobject.c, _PyFrame_LocalsToFast */</span></span><br><span class="line">PyObject *value = PyObject_GetItem(locals, name); <span class="comment">// 隐藏槽位:永远 NULL</span></span><br><span class="line">...</span><br><span class="line"><span class="comment">/* We only care about NULLs if clear is true. */</span> <span class="comment">//clear=1,于是往下走</span></span><br><span class="line"><span class="keyword">if</span> (value == <span class="literal">NULL</span>) &#123;</span><br><span class="line">    PyErr_Clear();</span><br><span class="line">    <span class="keyword">if</span> (!clear) &#123;</span><br><span class="line">        <span class="keyword">continue</span>;</span><br><span class="line">    &#125;</span><br><span class="line">&#125;</span><br><span class="line">...</span><br><span class="line">PyObject *oldvalue = fast[i]; <span class="comment">// 槽位当前值</span></span><br><span class="line">...</span><br><span class="line"><span class="keyword">else</span> <span class="keyword">if</span> (value != oldvalue) &#123;</span><br><span class="line">    <span class="keyword">if</span> (value == <span class="literal">NULL</span>) &#123;</span><br><span class="line">        <span class="comment">// Probably can&#x27;t delete this, since the compiler&#x27;s flow</span></span><br><span class="line">        <span class="comment">// analysis may have already &quot;proven&quot; that it exists here:</span></span><br><span class="line">        <span class="type">const</span> <span class="type">char</span> *e = <span class="string">&quot;assigning None to unbound local %R&quot;</span>;</span><br><span class="line">        <span class="keyword">if</span> (PyErr_WarnFormat(PyExc_RuntimeWarning, <span class="number">0</span>, e, name)) &#123;</span><br><span class="line">            <span class="comment">// It&#x27;s okay if frame_obj is NULL, just try anyways:</span></span><br><span class="line">            PyErr_WriteUnraisable((PyObject *)frame-&gt;frame_obj);</span><br><span class="line">        &#125;</span><br><span class="line">        value = Py_NewRef(Py_None);</span><br><span class="line">    &#125;</span><br><span class="line">    Py_XSETREF(fast[i], Py_NewRef(value));</span><br><span class="line">&#125;</span><br></pre></td></tr></table></figure>
+
+<p>而op根本就不在<code>f_locals</code>中,这个调用还设置了<code>clear = 1</code>,于是,原本fast-locals槽位的值,不等于<code>f_locals</code>中的NULL,CPython抛出<code>RuntimeWarning</code>,将op设置为<code>None</code>,调用<code>max(op, types.intp)</code>时,op为<code>None</code>,于是KA-BOOM!</p>
+<p>至于警告中提到的<code>unbound local &#39;op&#39;</code>,实际上op只是在<code>f_locals</code>中不存在,它在fast-locals槽位中是有值的.</p>
+<p>观测<code>f_locals</code>,竟然改变了fast-local的状态,这怎么不是量子力学呢?</p>
+<p>知道了底层原理,那么一个更加优雅的方案是在<code>proxy_tracer</code>中检查<code>CO_OPTIMIZED</code>.类体帧和模块帧不带<code>CO_OPTIMIZED</code>标志,跳过它们就可以了.</p>
+<p>更为巧合的是,这是一个3.12独属的bug.3.13修改了<code>call_trampoline</code>,移除了回灌.这是因为<a target="_blank" rel="noopener" href="https://peps.python.org/pep-0667/">PEP 667 - 命名空间的一致视图</a><sup class="fn-ref" id="fnref1"><a href="#fn1" data-n="1" aria-label="footnote 1"></a></sup>将<code>f_locals</code>改为写穿代理,不再需要回灌.而3.11没有PEP 709,列表推导式跑在一个真正的函数帧里,不会出现<code>CO_FAST_HIDDEN</code>导致的这样的不一致.</p>
+<p>本文的分析由LLM完成,我进行了一些理解和转述.我对Python了解并不多,如果你发现本文的分析有任何错误,欢迎火速拷打我.</p>
+
+<section class="footnotes"><ol>
+<li id="fn1"><p>这个PEP是<a target="_blank" rel="noopener" href="https://space.bilibili.com/245645656">码农高天</a>实现的,关注<a target="_blank" rel="noopener" href="https://space.bilibili.com/245645656">码农高天</a>谢谢喵. <a class="fn-backref" href="#fnref1" aria-label="back">↩</a></p></li>
+</ol></section>
+      </div>
+    </div>
+    
+    <aside class="toc-rail" aria-label="目录">
+      <div class="toc-card">
+        <div class="toc-head">目录</div>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#f-locals%E7%9A%84%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6"><span class="toc-text">f_locals的量子力学</span></a></li></ol>
+      </div>
+    </aside>
+    
+  </div>
+
+  <footer class="post-foot">
+    <div class="post-nav">
+      
+      
+      <a class="post-nav-link is-next" href="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">PTA工具箱逆向-Cython与tracing</span>
+      </a>
+      
+    </div>
+    
+    <a class="back-link" href="/articles/">← 文章</a>
+    
+  </footer>
+</article>
+
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 MathTangent</span>
+      
+      <span class="footer-dot">·</span>
+      <span class="footer-powered">由 Hexo + term 驱动</span>
+      
+      
+    </div>
+    <div class="footer-right">
+      
+      <a class="footer-link" href="/archives/">归档</a>
+      
+      <button class="footer-top" type="button" data-to-top aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/term.js" defer></script>
+
+</body>
+</html>

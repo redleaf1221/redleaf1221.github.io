@@ -1,0 +1,789 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PTA工具箱逆向-Cython与tracing · MathTangent&#39;s Blog</title>
+
+<meta name="theme-color" content="#0b0d10">
+<link rel="canonical" href="https://redleaf1221.github.io/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PTA工具箱逆向-Cython与tracing · MathTangent&#39;s Blog">
+<meta property="og:site_name" content="MathTangent&#39;s Blog">
+<meta property="og:url" content="https://redleaf1221.github.io/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/">
+<meta property="article:published_time" content="2026-12-12T10:41:29.000Z">
+<link rel="icon" href="/images/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/term.css">
+<style>:root{--accent: #5ad1c8;}</style>
+<script>
+  (function () {
+    try {
+      var stored = window.localStorage.getItem('term-theme');
+      var prefersLight = window.matchMedia('(prefers-color-scheme: light)').matches;
+      document.documentElement.setAttribute('data-theme', stored || (prefersLight ? 'light' : 'dark'));
+    } catch (e) { /* no-op */ }
+  })();
+</script>
+<meta name="generator" content="Hexo 8.1.2">
+
+<link rel="alternate" href="/atom.xml" title="MathTangent's Blog" type="application/atom+xml">
+</head>
+<body class="t-post" data-home-title="首页" data-close-label="关闭" data-page-kind="post">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <header class="topbar">
+  <div class="topbar-left">
+    <button class="icon-btn sidebar-toggle" type="button" data-sidebar-toggle aria-label="全部文章" aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+
+
+    </button>
+
+    <a class="brand" href="/">
+      
+      <img class="brand-avatar" src="/icon.jpg" alt="" width="30" height="30" loading="lazy">
+      
+      <span class="brand-name">MathTangent&#39;s Blog</span>
+    </a>
+
+    <nav class="site-nav" data-nav>
+      
+      <a class="nav-link is-active" href="/articles/" data-nav-key="articles">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+        <span class="nav-text">文章</span>
+      </a>
+      
+      <a class="nav-link" href="/friends/" data-nav-key="friends">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c0-3.2 2.5-5.4 5.5-5.4s5.5 2.2 5.5 5.4"/><path d="M16 6.2a3.2 3.2 0 0 1 0 6.1"/><path d="M17.6 14.4c1.9.5 3.1 2.1 3.1 4.2"/></svg>
+
+
+        <span class="nav-text">友链</span>
+      </a>
+      
+      <a class="nav-link" href="/about/" data-nav-key="about">
+        
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.4"/><path d="M4.8 20c0-3.6 3.2-6 7.2-6s7.2 2.4 7.2 6"/></svg>
+
+
+        <span class="nav-text">关于</span>
+      </a>
+      
+    </nav>
+  </div>
+
+  <div class="topbar-right">
+    
+    <a class="icon-btn" href="https://www.github.com/redleaf1221" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 22v-4a4 4 0 0 0-1.2-3.1c3.9-.4 5.2-2.6 5.2-5.6a5.5 5.5 0 0 0-1.5-3.8 4.7 4.7 0 0 0-.1-3.6s-1.1-.3-3.6 1.3a13 13 0 0 0-6.6 0C4.7 1.6 3.6 1.9 3.6 1.9a4.7 4.7 0 0 0-.1 3.6A5.5 5.5 0 0 0 2 9.3c0 3 1.3 5.2 5.2 5.6A4 4 0 0 0 6 17.7V22"/><path d="M9 19c-2.5.8-3-1.5-4.5-2"/></svg>
+    </a>
+    
+    
+    <a class="icon-btn" href="/atom.xml" aria-label="RSS" title="RSS">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true" stroke-width="2.2"><path d="M5 4a15 15 0 0 1 15 15"/><path d="M5 10a9 9 0 0 1 9 9"/><circle cx="5" cy="19" r="2.2" fill="currentColor" stroke="none"/></svg>
+
+
+    </a>
+    
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle theme">
+      
+
+<svg class="icon icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
+
+
+      
+
+<svg class="icon icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+
+
+    </button>
+  </div>
+</header>
+
+
+    <div class="app-body">
+      
+<aside class="sidebar" data-sidebar aria-label="全部文章">
+  <a class="sidebar-head" href="/articles/" data-path="/articles/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.2"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.2"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.2"/></svg>
+
+
+    <span class="sidebar-title">全部文章</span>
+    <span class="sidebar-total">7</span>
+  </a>
+
+  <a class="sidebar-head sidebar-alt" href="/tags/" data-path="/tags/">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.4 13.3 13 20.7a2 2 0 0 1-2.8 0L3 13.5V3.9h9.6l7.8 7.8a1.6 1.6 0 0 1 0 1.6z"/><circle cx="7.6" cy="7.6" r="1.2"/></svg>
+
+
+    <span class="sidebar-title">按标签检索</span>
+    <span class="sidebar-total">8</span>
+  </a>
+
+  <label class="sidebar-search">
+    
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4.5 4.5"/></svg>
+
+
+    <input type="search" placeholder="搜索文章…" data-search autocomplete="off" spellcheck="false">
+  </label>
+
+  
+  <nav class="sidebar-nav" data-sidebar-nav>
+    <ul class="tree tree-root">
+  
+  <li class="tree-node is-collapsed" data-tree-key="CTF">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">CTF</span>
+      <span class="tree-count">2</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" data-post-path="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/" title="野生的reverse题目与Inno Setup逆向">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">野生的reverse题目与Inno Setup逆向</span>
+  <time class="tree-post-date" datetime="2026-11-28T04:18:58.000Z">2026-11-28</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" data-post-path="/2026/10/26/CTF/TSCTF-J-2026%E9%87%8D%E7%94%9F%E4%B9%8B%E6%88%91%E6%9C%89%E6%BA%9C%E6%BA%9C%E6%A2%85%E7%B3%BB%E7%BB%9F/" title="TSCTF-J 2026重生之我有溜溜梅系统">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">TSCTF-J 2026重生之我有溜溜梅系统</span>
+  <time class="tree-post-date" datetime="2026-10-26T11:20:18.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="Projects">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">Projects</span>
+      <span class="tree-count">4</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" data-post-path="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" title="f_locals与你:量子力学入门">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">f_locals与你:量子力学入门</span>
+  <time class="tree-post-date" datetime="2026-12-13T12:38:27.000Z">2026-12-13</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" data-post-path="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" title="PTA工具箱逆向-Cython与tracing">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">PTA工具箱逆向-Cython与tracing</span>
+  <time class="tree-post-date" datetime="2026-12-12T10:41:29.000Z">2026-12-12</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" data-post-path="/2026/11/13/Projects/%E7%BA%B3%E7%B1%B3%E9%87%87%E9%9F%B3-All-You-Need-Is-Matching-Pursuit/" title="纳米采音-All You Need Is Matching Pursuit">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">纳米采音-All You Need Is Matching Pursuit</span>
+  <time class="tree-post-date" datetime="2026-11-13T10:36:12.000Z">2026-11-13</time>
+</a>
+
+      
+      <a class="tree-post" href="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" data-post-path="/2026/10/27/Projects/%E7%90%B5%E7%90%B6%E6%9B%B2-IDAPython-9-3-vs-Conda/" title="[琵琶曲]IDAPython(9.3) vs Conda">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">[琵琶曲]IDAPython(9.3) vs Conda</span>
+  <time class="tree-post-date" datetime="2026-10-27T02:17:37.000Z">2026-10-27</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  <li class="tree-node is-collapsed" data-tree-key="sh1t">
+    
+    <button class="tree-row tree-folder" type="button" data-tree-toggle aria-expanded="false">
+      
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.2A1.7 1.7 0 0 1 4.7 5.5h4.1l1.9 2.4h8.6A1.7 1.7 0 0 1 21 9.6v7.7a1.7 1.7 0 0 1-1.7 1.7H4.7A1.7 1.7 0 0 1 3 17.3z"/></svg>
+
+
+      <span class="tree-name">sh1t</span>
+      <span class="tree-count">1</span>
+      <span class="tree-caret" aria-hidden="true">
+
+<svg class="icon chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg>
+
+</span>
+    </button>
+
+    <div class="tree-children" data-tree-children>
+      
+      
+      <a class="tree-post" href="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" data-post-path="/2026/10/26/sh1t/%E4%B8%A5%E8%82%83%E6%90%AD%E5%BB%BAblog%E4%B8%AD/" title="严肃搭建blog中">
+  
+
+<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h7L19 9v11a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 20V5a1.5 1.5 0 0 1 1.5-1.5z"/><path d="M13.5 3.5V9H19"/></svg>
+
+
+  <span class="tree-post-title">严肃搭建blog中</span>
+  <time class="tree-post-date" datetime="2026-10-26T09:23:16.000Z">2026-10-26</time>
+</a>
+
+      
+    </div>
+    
+  </li>
+  
+  
+</ul>
+
+  </nav>
+  
+
+  <div class="sidebar-foot">
+    <a class="sidebar-foot-link" href="/archives/">归档</a>
+  </div>
+</aside>
+
+      <div class="sidebar-backdrop" data-sidebar-backdrop></div>
+      <div class="content-col">
+        
+<div class="tabbar" data-tabbar>
+  <div class="tabbar-track" data-tabs>
+    
+    <div class="tab is-active" data-tab data-tab-path="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/">
+      <a class="tab-link" href="/2026/12/12/Projects/PTA%E5%B7%A5%E5%85%B7%E7%AE%B1%E9%80%86%E5%90%91-Cython%E4%B8%8Etracing/" data-tab-link>
+        <span class="tab-dot" aria-hidden="true"></span>
+        <span class="tab-title">PTA工具箱逆向-Cython与tracing</span>
+      </a>
+      <button class="tab-close" type="button" data-tab-close aria-label="关闭">×</button>
+    </div>
+    
+  </div>
+</div>
+
+        <main class="content" id="main" data-tab-pane data-page-kind="post" data-tab-title="PTA工具箱逆向-Cython与tracing">
+          
+<article class="post">
+  <nav class="crumbs">
+    <a href="/articles/">文章</a>
+    
+    <span class="crumb-sep">/</span><span class="crumb-current">Projects</span>
+    
+  </nav>
+
+  <header class="post-head">
+    <h1 class="post-title">PTA工具箱逆向-Cython与tracing</h1>
+    <div class="post-meta">
+      <span class="meta-item">发布于 <time datetime="2026-12-12T10:41:29.000Z">2026-12-12</time></span>
+      
+      <span class="meta-item">更新于 <time datetime="2026-12-13T13:12:10.000Z">2026-12-13</time></span>
+      
+      <span class="meta-item">约 19 分钟</span>
+    </div>
+    
+    <div class="post-tags">
+      <a class="chip chip-tag" href="/tags/reverse/">#reverse</a><a class="chip chip-tag" href="/tags/python/">#python</a>
+    </div>
+    
+  </header>
+
+  <div class="article-grid has-toc">
+    <div class="post-main">
+      
+      <div class="post-lead"><p>离奇程度与撞大运程度堪比钟离假死.</p>
+</div>
+      
+      <div class="post-body" id="post-body">
+        <p>前几段是半年前的成果,后几段是今天的成果,blog今日成.</p>
+<p>这个PTA和计导用的PTA平台没有任何关系.</p>
+<h2 id="大引其入"><a href="#大引其入" class="headerlink" title="大引其入"></a>大引其入</h2><blockquote>
+<p><a target="_blank" rel="noopener" href="https://www.bilibili.com/video/BV1dUAmexEKW">【冰与火之舞丨Wav转谱】全球第一物量 Bad Apple 7328796物量</a> 2025-02-23 17:55:43</p>
+<p>什么,原来早在我的<a target="_blank" rel="noopener" href="https://github.com/redleaf1221/NanoSynth">NanoSynth</a>之前,就有人做过纳米采音了?</p>
+<p>我必须立刻加群看看这是什么东西.</p>
+<p>靠,怎么要密钥?</p>
+<p>逆向?启动!</p>
+</blockquote>
+<p>于是我们从<a target="_blank" rel="noopener" href="https://space.bilibili.com/616045770">Leaked-翼龙</a>的粉丝群<code>132292540</code>中获取到了两个包:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><span class="line">PTA工具箱-vSu1.0.7z          # onedir, 20MB Entry.exe + _internal/</span><br><span class="line">└── Entry.exe</span><br><span class="line">    _internal/</span><br><span class="line">    ├── Demo.pyd  UI.pyd  Entry.pyd</span><br><span class="line">    ├── Core/&#123;AudioGenerator,LevelDataManager,Parser,Scripter&#125;.pyd</span><br><span class="line">    ├── Modules/&#123;8个功能模块&#125;.pyd</span><br><span class="line">    ├── Tools/&#123;KeyValidator,Logger,SettingsManager,Init_Settings&#125;.pyd</span><br><span class="line">    └── build/lib.win-amd64-cpython-312/     # &lt;- Cython 的构建残留</span><br><span class="line"></span><br><span class="line">PTA工具箱-v3.0.zip           # onefile, 135MB 单 exe</span><br><span class="line">├── PTA工具箱-v3.0(UI).exe</span><br><span class="line">└── hit.wav</span><br></pre></td></tr></table></figure>
+
+<p>运行一下,v3.0是在命令行中要求输入密钥,vSu1.0则是一个密钥验证窗口.</p>
+<p><img src="30_verify_window.png" alt="v3.0的密钥验证" title="old-fashion"></p>
+<p><img src="su10_verify_window.png" alt="vSu1.0的密钥验证" title="new-fashion"></p>
+<p>那么显然它们都使用了<code>pyinstaller</code>和Cython,vSu1.0是onedir,而v3.0是onefile.</p>
+<p>首先经典流程,pyinstxtractor耍起.</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">python pyinstxtractor.py Entry.exe</span><br></pre></td></tr></table></figure>
+
+<p>vSu1.0的<code>Entry.pyc</code>只有这么点:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">from</span> UI <span class="keyword">import</span> main</span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    main()</span><br></pre></td></tr></table></figure>
+
+<p>v3.0 的<code>main.pyc</code>稍微长一点:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> ttkbootstrap <span class="keyword">as</span> tb, tkinter <span class="keyword">as</span> tk, librosa, numpy <span class="keyword">as</span> np, ...</span><br><span class="line"><span class="keyword">from</span> util <span class="keyword">import</span> Validate</span><br><span class="line"></span><br><span class="line"><span class="keyword">if</span> __name__ == <span class="string">&quot;__main__&quot;</span>:</span><br><span class="line">    root = tb.Window(themename=<span class="string">&#x27;darkly&#x27;</span>)</span><br><span class="line">    Validate(root)</span><br><span class="line">    root.mainloop()</span><br></pre></td></tr></table></figure>
+
+<p>当然,这个Validate肯定不只是验证.</p>
+<h2 id="大绕其过"><a href="#大绕其过" class="headerlink" title="大绕其过"></a>大绕其过</h2><p>对于vSu1.0,我们可以直接同版本PyInstaller把一个<code>hack.py</code>编成onedir,放到目标旁边共用<code>_internal</code>.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># hack.py</span></span><br><span class="line"><span class="keyword">import</span> code</span><br><span class="line">code.interact(local=<span class="built_in">locals</span>())</span><br></pre></td></tr></table></figure>
+
+<p>把<code>PYZ.pyz_extracted/</code>里的纯Python模块丢回去,环境就补完了,但是还是缺一些钩子,比如<code>TCL_LIBRARY</code>和<code>TK_LIBRARY</code>必须手动指到 <code>_internal/_tcl_data</code>和<code>_internal/_tk_data</code>.</p>
+<p>这是因为我们的环境里没有<code>pyi_rth__tkinter</code>这个PyInstaller钩子,会导致<code>ttkbootstrap</code>爆炸,所以还要加上这样几行<sup class="fn-ref" id="fnref1"><a href="#fn1" data-n="1" aria-label="footnote 1"></a></sup>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> os</span><br><span class="line">internal_dir = os.path.abspath(<span class="string">&quot;_internal&quot;</span>)</span><br><span class="line">os.environ[<span class="string">&quot;TCL_LIBRARY&quot;</span>] = os.path.join(internal_dir, <span class="string">&quot;_tcl_data&quot;</span>)</span><br><span class="line">os.environ[<span class="string">&quot;TK_LIBRARY&quot;</span>] = os.path.join(internal_dir, <span class="string">&quot;_tk_data&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<p>现在REPL就跑起来了,我们可以导入<code>Demo.pyd</code>.</p>
+<p><img src="su10_dir_demo.png" alt="vSu1.0 import Demo+dir(Demo)" title="自省能力,很奇妙吧"></p>
+<p>一眼丁真,观察到<code>validate -&gt; bool</code>和<code>qwerasdfzxcv</code>.<code>UI.Verify</code>里还有<code>verify -&gt; bool</code>.由于一些奇妙注意力<sup class="fn-ref" id="fnref2"><a href="#fn2" data-n="2" aria-label="footnote 2"></a></sup>,直接新建<code>boot_crack.py</code>进行Patch:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># su1.0/boot_crack.py</span></span><br><span class="line"><span class="keyword">import</span> Demo, UI</span><br><span class="line">Demo.Validate.validate = <span class="keyword">lambda</span> *args, **kwargs: <span class="literal">True</span></span><br><span class="line">Demo.Validate.validate_key = <span class="keyword">lambda</span> *args, **kwargs: <span class="literal">True</span></span><br><span class="line">Demo.qwerasdfzxcv = <span class="literal">True</span></span><br><span class="line">UI.Verify.verify = <span class="keyword">lambda</span> *args, **kwargs: <span class="literal">True</span></span><br><span class="line">UI.main()</span><br></pre></td></tr></table></figure>
+
+<p>然后在REPL里<code>import boot_crack</code>.</p>
+<p><img src="su10_bypass_done.png" alt="patch后的vSu1.0输入任意密钥均可启动" title="我还没发力你就倒下了"></p>
+<p>迁移到v3.0也很简单:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> util</span><br><span class="line">util.Validate.validate = <span class="keyword">lambda</span> *args, **kwargs: <span class="literal">True</span></span><br><span class="line"><span class="comment"># util.Validate.validate_key = lambda *args, **kwargs: True</span></span><br><span class="line">util.qwerasdfzxcv = <span class="literal">True</span></span><br><span class="line">root = tb.Window(themename=<span class="string">&#x27;darkly&#x27;</span>)</span><br><span class="line">util.Validate(root)</span><br><span class="line">root.mainloop()</span><br><span class="line">root.quit()</span><br><span class="line">root.destroy()</span><br></pre></td></tr></table></figure>
+
+<p>因为直接绕过了<code>main.pyc</code>,需要自己建窗口,调<code>Validate</code>.</p>
+<p>当然由于Attention is All You Need,这里直接注意到了这些patch没有去操。!这个黑盒.</p>
+<p>我们会在<a href="#%E5%A4%A7%E5%AF%86%E5%85%B6%E9%92%A5">大密其钥</a>使用IDA白盒分析出这个密钥算法…吗?</p>
+<ol>
+<li>为什么<code>validate_key</code>不Patch?</li>
+</ol>
+<ul>
+<li>实际上是试错试出来的,但原理也很好解释: v3.0的UI是<code>validate_key</code>建的,它就是<code>main</code>.</li>
+</ul>
+<ol start="2">
+<li><code>qwerasdfzxcv</code>是什么?</li>
+</ol>
+<ul>
+<li>现在同样不清楚,但是它似乎对验证没有影响.猜测是”开发者模式”开关.</li>
+</ul>
+<ol start="3">
+<li>为什么我花了这么多笔墨写<code>Validate</code>,<code>verify</code>呢?</li>
+</ol>
+<ul>
+<li>…(静默)…</li>
+</ul>
+<p>如果目标是破解和使用,那到此为止.</p>
+<blockquote>
+<p>但那是废物的思维.</p>
+</blockquote>
+<h2 id="大追其踪"><a href="#大追其踪" class="headerlink" title="大追其踪"></a>大追其踪</h2><blockquote>
+<p>但是我还不知道功能算法是什么啊!</p>
+</blockquote>
+<p>(以下trace来自v3.0)</p>
+<h3 id="双剑合璧"><a href="#双剑合璧" class="headerlink" title="双剑合璧"></a>双剑合璧</h3><p>我懒得分析<code>.pyd</code>,于是类比VMProtect的分析方法,定位native方法的传入传出,侧面理解逻辑.</p>
+<p>但是<code>sys.settrace</code>在这里不能用,或者说不能直接用.因为native方法没有帧,它调用的Python方法的帧的<code>f_back</code>则指向调用<code>.pyd</code>的那层Python帧.</p>
+<p>但是Python终究是Python,我们可以monkey patch,也就是proxy包装调用,强行将native的方法调用提升到Python层.</p>
+<p>通过结合proxy和<code>sys.settrace</code>,就实现了一个对<code>.pyd</code>内部同样有效的tracer,我称其为<code>proxy_tracer</code><sup class="fn-ref" id="fnref3"><a href="#fn3" data-n="3" aria-label="footnote 3"></a></sup>.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><span class="line"><span class="comment"># 简化示意</span></span><br><span class="line"><span class="comment"># 1. monkey patch:在.pyd的类/函数外面包一层,手工造call/return事件</span></span><br><span class="line"><span class="meta">@functools.wraps(<span class="params">func</span>)</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">func_proxy</span>(<span class="params">*args, _func=func, _info=func_info, **kwargs</span>):</span><br><span class="line">    tracer._pause_recording = <span class="literal">True</span> <span class="comment"># 别把自己也 trace 进去</span></span><br><span class="line">    args_dict = _extract_args(_func, *args, **kwargs)</span><br><span class="line">    tracer._manual_call(_func.__name__, _info[<span class="string">&#x27;path&#x27;</span>], _info[<span class="string">&#x27;line&#x27;</span>], args_dict)</span><br><span class="line">    ret = _func(*args, **kwargs)</span><br><span class="line">    tracer._manual_return(ret, ...)</span><br><span class="line">    <span class="keyword">return</span> ret</span><br><span class="line"></span><br><span class="line"><span class="comment"># 2. _manual_call 把&quot;虚拟帧&quot;压进线程本地栈</span></span><br><span class="line"><span class="meta">@classmethod</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_push_call</span>(<span class="params">cls, caller_info, callee_info</span>):</span><br><span class="line">    cls.call_stack.stack.append((caller_info, callee_info))</span><br></pre></td></tr></table></figure>
+
+<p>然后<code>sys.settrace</code>负责记录传出Python调用,而<code>_get_effective_caller()</code>在发现<code>f_back</code>落在隐藏路径时,回退到<code>call_stack</code>栈顶:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line"><span class="meta">@staticmethod</span></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">_get_effective_caller</span>(<span class="params">frame</span>):</span><br><span class="line">    f = frame</span><br><span class="line">    <span class="keyword">while</span> f:</span><br><span class="line">        <span class="keyword">if</span> tracer._is_hidden(f.f_code.co_filename):</span><br><span class="line">            <span class="keyword">return</span> tracer.call_stack.stack[-<span class="number">1</span>][<span class="number">1</span>] <span class="comment"># 用虚拟帧当调用者</span></span><br><span class="line">        ...</span><br></pre></td></tr></table></figure>
+
+<p>于是日志里就会出现这样的行:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">457  0 CALL    (tkinter\__init__.py line 1968) CallWrapper.__call__ =&gt;  (yourFiles\util.py line 1269) MusicToAdofai_Playable.make</span><br><span class="line">458  1 |   CALL (yourFiles\util.py line 1269) MusicToAdofai_Playable.make =&gt;  (yourFiles\util.py line 1242) MusicToAdofai_Playable.get_points</span><br><span class="line">459  2 |   |   CALL (yourFiles\util.py line 1242) MusicToAdofai_Playable.get_points =&gt;  (yourFiles\util.py line 1235) MusicToAdofai_Playable.get_peak_times</span><br><span class="line">465  3 |   |   |   CALL (yourFiles\util.py line 1235) MusicToAdofai_Playable.get_peak_times =&gt;  (librosa\util\utils.py line 1234) peak_pick</span><br></pre></td></tr></table></figure>
+
+<p><code>(yourFiles\util.py line 1235)</code>这个帧是合成出来的,<code>.pyd</code>里根本没有对应对象.</p>
+<p>而且注意Cython编译时把行号和文件名都写进<code>co_filename</code>了,又是一个信息泄露.</p>
+<p>插桩本身几乎不用改代码:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">import</span> util</span><br><span class="line">tracer.set_show_args(<span class="literal">True</span>)</span><br><span class="line">tracer.set_realtime_print(<span class="literal">True</span>)</span><br><span class="line">tracer.proxy_module(util) <span class="comment"># 给util里所有类和函数套代理</span></span><br><span class="line">tracer.set_path_whitelist([<span class="string">&#x27;yourFiles\\util&#x27;</span>])</span><br><span class="line">tracer.start()</span><br><span class="line">util.MusicToAdofai_Playable.get_peak_times(<span class="literal">None</span>, <span class="string">&quot;test.wav&quot;</span>, <span class="number">0.1</span>)</span><br><span class="line">tracer.end()</span><br></pre></td></tr></table></figure>
+
+<h3 id="f-locals的量子力学"><a href="#f-locals的量子力学" class="headerlink" title="f_locals的量子力学"></a>f_locals的量子力学</h3><p>当你想要读取<code>f_locals</code>进行一个路径,行号,类&#x2F;函数名及局部变量的提取时:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line">numba\core\typing\old_builtins.py:294: RuntimeWarning: assigning None to unbound local &#x27;op&#x27;</span><br><span class="line">numba\core\typing\old_builtins.py:294: RuntimeWarning: assigning None to unbound local &#x27;op2&#x27;</span><br><span class="line">......</span><br><span class="line">  File &quot;numba\core\typing\old_builtins.py&quot;, line 294, in BitwiseShiftOperation</span><br><span class="line">TypeError: &#x27;&gt;&#x27; not supported between instances of &#x27;Integer&#x27; and &#x27;NoneType&#x27;</span><br></pre></td></tr></table></figure>
+
+<p>半年前Gemini 3.1 Pro将其归结为读取<code>f_locals</code>会将未初始化的局部变量设置为None.而今天,我(和溜溜梅)对其进行了从CPython 3.12.9底层出发的分析,见<a href="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/" title="f_locals与你:量子力学入门">f_locals与你:量子力学入门</a>.</p>
+<h2 id="大算其法"><a href="#大算其法" class="headerlink" title="大算其法"></a>大算其法</h2><p>有trace就可以还原功能算法了.当然,Python内部的原生计算还是看不到,但函数调用一清二楚.</p>
+<h3 id="MusicToAdofai-Playable"><a href="#MusicToAdofai-Playable" class="headerlink" title="MusicToAdofai_Playable"></a>MusicToAdofai_Playable</h3><p>trace已经把参数全吐出来了:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><span class="line">CALL  =&gt;  (librosa\core\audio.py line 56) load</span><br><span class="line">        path = &#x27;...Hito wa Neko.wav&#x27;, sr = 22050, mono = True, res_type = &#x27;soxr_hq&#x27;</span><br><span class="line">CALL  =&gt;  (librosa\util\utils.py line 1234) peak_pick</span><br><span class="line">        x = &lt;3003568 samples float32&gt;, pre_max = 1, post_max = 1,</span><br><span class="line">        pre_avg = 1, post_avg = 1, delta = 0.1, wait = 5, sparse = True</span><br><span class="line">RETURN &lt;=</span><br><span class="line">        retval = &lt;30738 peaks int64&gt; [21271, 21292, 21399, ...]</span><br></pre></td></tr></table></figure>
+
+<p>对着重写:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">y, sr = librosa.load(path, sr=<span class="number">22050</span>, mono=<span class="literal">True</span>)</span><br><span class="line">idx = librosa.util.peak_pick(y, pre_max=<span class="number">1</span>, post_max=<span class="number">1</span>, pre_avg=<span class="number">1</span>,</span><br><span class="line">                             post_avg=<span class="number">1</span>, delta=<span class="number">0.1</span>, wait=<span class="number">5</span>)</span><br></pre></td></tr></table></figure>
+
+<p>然后有一个时间换算.浮点运算顺序会影响误差,于是LLM通过与原始<code>.pyd</code>的比较还原了时间换算写法: <code>idx / sr * 1000</code>.</p>
+<p>这个算法没什么好说的,就是对音频的PCM波形用<code>librosa</code>的<code>peak_pick</code>寻峰.</p>
+<h3 id="WavToHitSound"><a href="#WavToHitSound" class="headerlink" title="WavToHitSound"></a>WavToHitSound</h3><figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br></pre></td><td class="code"><pre><span class="line">CALL    WavToHitSound.make =&gt;  WavToHitSound.extract_dense_vibrations</span><br><span class="line">input_file = &#x27;Hito wa Neko.wav&#x27;</span><br><span class="line">min_amplitude = 0.1</span><br><span class="line">    CALL    WavToHitSound.extract_dense_vibrations =&gt;  read</span><br><span class="line">    file = &#x27;Hito wa Neko.wav&#x27;</span><br><span class="line">    RETURN  WavToHitSound.extract_dense_vibrations &lt;=  read</span><br><span class="line">    retval = (np.ndarray(shape=(6007135, 2), dtype=float64) [np.float64(0.0), np.float64(-1.19e-07), np.float64(0.0), np.float64(0.0), np.float64(0.0), ...], 44100)</span><br><span class="line">    CALL    WavToHitSound.extract_dense_vibrations =&gt;  _mean</span><br><span class="line">    a = np.ndarray(shape=(6007135, 2), dtype=float64) [np.float64(0.0), np.float64(-1.19e-07), np.float64(0.0), np.float64(0.0), np.float64(0.0), ...]</span><br><span class="line">    RETURN  WavToHitSound.extract_dense_vibrations &lt;=  _mean</span><br><span class="line">    retval = np.ndarray(shape=(6007135,), dtype=float64) [np.float64(-5.96e-08), np.float64(0.0), np.float64(0.0), np.float64(5.96e-08), np.float64(1.19e-07), ...]</span><br><span class="line">    CALL    WavToHitSound.extract_dense_vibrations =&gt;  where</span><br><span class="line">    condition = np.ndarray(shape=(6007135,), dtype=bool) [np.False_, np.False_, np.False_, np.False_, np.False_, ...]</span><br><span class="line">    RETURN  WavToHitSound.extract_dense_vibrations &lt;=  where</span><br><span class="line">    retval = (np.ndarray(shape=(6007135,), dtype=bool) [np.False_, np.False_, np.False_, np.False_, np.False_, ...], None, None)</span><br><span class="line">RETURN  WavToHitSound.make &lt;=  WavToHitSound.extract_dense_vibrations</span><br><span class="line">retval = ((np.ndarray(shape=(2654404,), dtype=float64) [np.f..., 44100)</span><br></pre></td></tr></table></figure>
+
+<p>首先是<code>extract_dense_vibrations</code>,trace中看到<code>sf.read</code>-&gt;<code>mean(axis=1)</code>-&gt;<code>np.where(condition)</code>,这是取振幅足够大的采样点.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">extract_dense_vibrations</span>(<span class="params">self, input_file, min_amplitude=<span class="number">0.001</span></span>):</span><br><span class="line">    data, sample_rate = sf.read(input_file)</span><br><span class="line">    <span class="keyword">if</span> data.ndim &gt; <span class="number">1</span>:</span><br><span class="line">        data = data.mean(axis=<span class="number">1</span>)</span><br><span class="line">    vibration_indices = np.where(np.<span class="built_in">abs</span>(data) &gt; min_amplitude)[<span class="number">0</span>]</span><br><span class="line">    vibration_times = vibration_indices / sample_rate</span><br><span class="line">    vibration_amplitudes = data[vibration_indices]</span><br><span class="line">    <span class="keyword">return</span> ((vibration_times, vibration_amplitudes), sample_rate)</span><br></pre></td></tr></table></figure>
+
+<p>然后是<code>generate_high_fidelity_audio</code>,途中会卡住很久没有任何trace,推断出里面有一个Python原生循环.</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">generate_high_fidelity_audio</span>(<span class="params">cls, vibration_data, kick_sound_file: <span class="built_in">str</span>, output_file: <span class="built_in">str</span>, </span></span><br><span class="line"><span class="params">                                     output_sample_rate: <span class="built_in">int</span> = <span class="number">44100</span>, normalize: <span class="built_in">bool</span> = <span class="literal">True</span>, </span></span><br><span class="line"><span class="params">                                     volume_scale: <span class="built_in">float</span> = <span class="number">5.0</span></span>) -&gt; <span class="built_in">bool</span>:</span><br><span class="line">    vibration_indices, sr = vibration_data</span><br><span class="line">    hit_data, hit_sr = sf.read(kick_sound_file, dtype=<span class="string">&#x27;float64&#x27;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(hit_data.shape) &gt; <span class="number">1</span> <span class="keyword">and</span> hit_data.shape[<span class="number">1</span>] &gt; <span class="number">1</span>:</span><br><span class="line">        hit_data = np.mean(hit_data, axis=<span class="number">1</span>)</span><br><span class="line">    hit_data = cls.resample_audio(hit_data, hit_sr, output_sample_rate)</span><br><span class="line">    hit_len = <span class="built_in">len</span>(hit_data)</span><br><span class="line">    max_time, _ = vibration_indices[-<span class="number">1</span>]</span><br><span class="line">    total_len = max_time * sr + hit_len</span><br><span class="line">    output_audio = np.zeros(total_len, dtype=np.float64)</span><br><span class="line">    <span class="keyword">for</span> idx <span class="keyword">in</span> vibration_indices:</span><br><span class="line">        end_idx = idx + hit_len</span><br><span class="line">        <span class="keyword">if</span> end_idx &lt;= total_len:</span><br><span class="line">            output_audio[idx:end_idx] += hit_data</span><br><span class="line">    max_val = np.<span class="built_in">max</span>(np.<span class="built_in">abs</span>(output_audio))</span><br><span class="line">    <span class="keyword">if</span> normalize <span class="keyword">and</span> max_val &gt; <span class="number">0</span>:</span><br><span class="line">        output_audio = (output_audio / max_val) * volume_scale</span><br><span class="line">    sf.write(output_file, output_audio.astype(np.float32), output_sample_rate)</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">True</span></span><br></pre></td></tr></table></figure>
+
+<p>那么这是非常低效的.在冲激列上叠加单音等价于两者卷积.首先<code>numpy</code>有一个卷积,其次<code>scipy</code>有一个FFT加速卷积,如果你安装了<code>pytorch</code>还可以用GPU卷积,这几个没有使用FFT优化还可以手动使用FFT和iFFT在频域相乘来卷积.而你,我的朋友,你选择了使用一个Python原生循环,甚至没有JIT,对得起你的<code>numba</code>吗?</p>
+<p>什么,<code>numba</code>是其它包的依赖,你可能没有手动安装它,那没事了.</p>
+<p>最后,还有一个<code>apply_eq</code>,我们看到<code>butter</code>参数是:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">butter(5, Wn=0.009070294784580499, btype=&#x27;low&#x27;)    # 200 / (44100/2)</span><br><span class="line">butter(5, Wn=0.09070294784580499,  btype=&#x27;high&#x27;)   # 2000 / (44100/2)</span><br></pre></td></tr></table></figure>
+
+<p>所以是200Hz低通×1加上2000Hz高通×32,中间200Hz~2000Hz直接扔了.</p>
+<p>这是一个相当暴力的对音频的操。!作,并且我认为已经背离了你做纳米采音的初衷了,我觉得是不是得故意保留一些食材的本味<sup class="fn-ref" id="fnref4"><a href="#fn4" data-n="4" aria-label="footnote 4"></a></sup>才知道你做的是纳米采音?</p>
+<h2 id="大密其钥"><a href="#大密其钥" class="headerlink" title="大密其钥"></a>大密其钥</h2><blockquote>
+<p>但是我还不知道密钥算法是什么啊!</p>
+</blockquote>
+<p>那么事实上,在半年前,我完全没有care这个密钥因为单点验证一Patch就掉.但是为了<del>水字数</del>,我决定蹬一蹬大肥鱼.</p>
+<p>以下的目标都是v3.0.</p>
+<h3 id="漏水"><a href="#漏水" class="headerlink" title="漏水"></a>漏水<sup class="fn-ref" id="fnref5"><a href="#fn5" data-n="5" aria-label="footnote 5"></a></sup></h3><p>首先直接发现一个我在地下室而溜溜梅在第一层的事:</p>
+<p><img src="su10_docstring_persist.png" alt="可以读到验证函数的docstring" title="为什么不help()?下面告诉你"></p>
+<p>Cython没有丢掉docstring,函数用途不用猜(虽然本来名字也很清晰).</p>
+<p>解释两点:</p>
+<ol>
+<li>为什么要导入<code>pydoc</code>?</li>
+</ol>
+<ul>
+<li>因为<code>pyinstaller</code>启动解释器带<code>-S</code>,这会跳过<code>site</code>模块.<code>help()</code>并不是内置函数,它是<code>site.sethelper()</code>模块注入到<code>builtins</code>的.</li>
+</ul>
+<ol start="2">
+<li>为什么不直接<code>help(...)</code>?</li>
+</ol>
+<ul>
+<li>因为<code>help(...)</code>会把临时结果写进文件再调用<code>more.com</code>,Windows的<code>more.com</code>会在一行内有超过5个非ASCII字符时丢弃这一行,很傻逼.</li>
+</ul>
+<p>so,完整列表(怎么有一股梅味飘过来了):</p>
+<table>
+<thead>
+<tr>
+<th>方法</th>
+<th>docstring</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>_get_sid()</code></td>
+<td>获取系统SID(严格保持原有Windows实现)</td>
+</tr>
+<tr>
+<td><code>_get_ntp_time()</code></td>
+<td>获取NTP时间(保持原始服务器列表)</td>
+</tr>
+<tr>
+<td><code>_split_main_part(part_main)</code></td>
+<td>拆分主体部分(严格保持奇偶位拆分)</td>
+</tr>
+<tr>
+<td><code>_parse_components(light_key)</code></td>
+<td>解析密钥组件(保持原始拆分顺序)</td>
+</tr>
+<tr>
+<td><code>_parse_expiry_date(part_number, valid_days)</code></td>
+<td>解析有效期(完全保持原有日期格式)</td>
+</tr>
+<tr>
+<td><code>_verify_char_mapping(part_number, part_letter)</code></td>
+<td>字符映射验证(保持原有字母-数字对应关系)</td>
+</tr>
+<tr>
+<td><code>_verify_number_sum(part_number, cc_part_number)</code></td>
+<td>数字校验码验证(保持原始求和逻辑)</td>
+</tr>
+<tr>
+<td><code>_verify_checksum(light_key, cc_part_all)</code></td>
+<td>校验和验证(完全保持原有计算方式)</td>
+</tr>
+<tr>
+<td><code>_verify_user(username)</code></td>
+<td>用户验证(完全保持原有逻辑)</td>
+</tr>
+<tr>
+<td><code>_decrypt_key(black_key, offset)</code></td>
+<td>密钥解密(完全保持原有逻辑)</td>
+</tr>
+<tr>
+<td><code>_core_validation(black_key)</code></td>
+<td>核心验证流程(严格保持原始顺序)</td>
+</tr>
+</tbody></table>
+<p>外加模块级全局:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><span class="line">DEVELOPER_SID = [<span class="string">&#x27;S-1-5-21-3289986929-2348581710-1471315988-1003&#x27;</span>]</span><br><span class="line">NTP_SERVERS   = [<span class="string">&#x27;time.windows.com&#x27;</span>, <span class="string">&#x27;time.apple.com&#x27;</span>]</span><br><span class="line">qwerasdfzxcv  = <span class="literal">False</span></span><br></pre></td></tr></table></figure>
+
+<h3 id="定位"><a href="#定位" class="headerlink" title="定位"></a>定位</h3><p><code>Demo.pyd</code>内部没有任何符号,如何定位这些密钥相关函数呢?</p>
+<p>使用<del>Aimlabs</del>.</p>
+<p>错误处理.这些函数都会调用:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><span class="line">__Pyx_AddTraceback(<span class="string">&quot;util.Validate._decrypt_key&quot;</span>, __pyx_clineno, __pyx_lineno,</span><br><span class="line">                   <span class="string">&quot;yourFiles\\\\util.py&quot;</span>);</span><br></pre></td></tr></table></figure>
+
+<p>它的所在地是就是参数解析包装器(<code>PyArg_ParseTuple</code>的<code>takes exactly N positional argument</code>),最后调用的函数才是函数体.对每个方法重复一次,整张表都能重建出来.</p>
+<h3 id="分析"><a href="#分析" class="headerlink" title="分析"></a>分析</h3><p>输入密钥,trace可得:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><span class="line">_core_validation</span><br><span class="line">  -&gt; _decrypt_key(offset=0..9)</span><br><span class="line">  -&gt; _verify_checksum(light_key, cc)</span><br><span class="line">  -&gt; _parse_components(light_key)</span><br><span class="line">  -&gt; _verify_user(username)</span><br><span class="line">  -&gt; 数字串,字母串 = _split_main_part(part_main)</span><br><span class="line">  -&gt; _verify_char_mapping(数字串, 字母串)</span><br><span class="line">  -&gt; _verify_number_sum(数字串, cc_part_number)</span><br><span class="line">  -&gt; _parse_expiry_date(数字串, yxq)</span><br><span class="line">  -&gt; now = _get_ntp_time(); now &gt; expiry ?</span><br></pre></td></tr></table></figure>
+
+<p>首先经过的是<code>_decrypt_key(black_key, offset)</code>:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">_decrypt_key</span>(<span class="params">self, black_key, offset</span>):</span><br><span class="line">    light_key = <span class="string">&quot;&quot;</span>.join(<span class="built_in">chr</span>(<span class="built_in">ord</span>(c) - offset) <span class="keyword">for</span> c <span class="keyword">in</span> black_key).split(<span class="string">&quot;#&quot;</span>)</span><br><span class="line">    <span class="keyword">if</span> <span class="built_in">len</span>(light_key) &gt;= <span class="number">4</span>:</span><br><span class="line">        <span class="keyword">return</span> <span class="string">&quot;#&quot;</span>.join(light_key[:-<span class="number">1</span>]), <span class="built_in">int</span>(light_key[-<span class="number">1</span>])</span><br><span class="line">    <span class="keyword">return</span> <span class="literal">None</span></span><br></pre></td></tr></table></figure>
+
+<p><code>offset</code>由<code>_core_validation</code>从0试到9:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">for</span> offset <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">10</span>):</span><br><span class="line">    r = <span class="variable language_">self</span>._decrypt_key(black_key, offset)</span><br><span class="line">    <span class="keyword">if</span> <span class="keyword">not</span> r: <span class="keyword">continue</span></span><br><span class="line">    ...</span><br></pre></td></tr></table></figure>
+
+<p>所以用户手里的密钥<code>black_key</code>都经过一个凯撒移位,<code>_parse_components</code>根据’#’分隔,可得解密后的<code>light_key</code>长这样:</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&lt;part_main&gt; # &lt;yxq&gt; # &lt;cc_part_number&gt; # &lt;username&gt; # &lt;cc&gt;</span><br></pre></td></tr></table></figure>
+
+<p>随后是五重校验:</p>
+<ol>
+<li><code>_verify_checksum</code>: <code>sum(map(ord, light_key)) == cc</code></li>
+<li><code>_verify_user</code>: <code>username == self._get_sid()</code></li>
+</ol>
+<ul>
+<li><code>_split_main_part</code>: 把<code>part_main</code>按位置拆成两半,而且把奇数位倒序.也就是<code>main[::2]</code>和<code>main[1::2][::-1]</code>.</li>
+</ul>
+<ol start="3">
+<li><code>_verify_char_mapping</code>: 校验上述得到的两组经过<code>a</code>–<code>j</code>代表<code>0</code>–<code>9</code>映射后相符.</li>
+<li><code>_verify_number_sum</code>: <code>sum(int(c) for c in 数字串) == cc_part_number</code></li>
+</ol>
+<ul>
+<li><code>_parse_expiry_date</code>:</li>
+</ul>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><span class="line">s = part_number[::<span class="number">2</span>]</span><br><span class="line"><span class="keyword">if</span> <span class="built_in">len</span>(s) != <span class="number">8</span>: <span class="keyword">return</span> <span class="literal">None</span></span><br><span class="line">d = datetime.date(<span class="built_in">int</span>(s[<span class="number">0</span>:<span class="number">4</span>]), <span class="built_in">int</span>(s[<span class="number">4</span>:<span class="number">6</span>]), <span class="built_in">int</span>(s[<span class="number">6</span>:<span class="number">8</span>]))</span><br><span class="line"><span class="keyword">return</span> d + datetime.timedelta(days=yxq) <span class="comment"># yxq是有效期哦</span></span><br></pre></td></tr></table></figure>
+
+<p>所以日期只占数字串的偶数位,奇数位是填充<sup class="fn-ref" id="fnref6"><a href="#fn6" data-n="6" aria-label="footnote 6"></a></sup>.</p>
+<ol start="5">
+<li>通过NTP获取时间,然后校验.</li>
+</ol>
+<p>轻松keygen it:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">TABLE = <span class="string">&quot;abcdefghij&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">build</span>(<span class="params">issue_date, days, sid, offset=<span class="number">0</span></span>):</span><br><span class="line">    x = <span class="string">&quot;&quot;</span>.join(issue_date[i // <span class="number">2</span>] <span class="keyword">if</span> i % <span class="number">2</span> == <span class="number">0</span> <span class="keyword">else</span> <span class="string">&quot;0&quot;</span> <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">16</span>))</span><br><span class="line">    letters = <span class="string">&quot;&quot;</span>.join(TABLE[<span class="built_in">int</span>(c)] <span class="keyword">for</span> c <span class="keyword">in</span> x)</span><br><span class="line">    part_main = <span class="string">&quot;&quot;</span>.join(x[i] + letters[-<span class="number">1</span> - i] <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">16</span>))</span><br><span class="line">    light = <span class="string">f&quot;<span class="subst">&#123;part_main&#125;</span>#<span class="subst">&#123;days&#125;</span>#<span class="subst">&#123;<span class="built_in">sum</span>(<span class="built_in">int</span>(c) <span class="keyword">for</span> c <span class="keyword">in</span> x)&#125;</span>#<span class="subst">&#123;sid&#125;</span>&quot;</span></span><br><span class="line">    key = light + <span class="string">&quot;#&quot;</span> + <span class="built_in">str</span>(<span class="built_in">sum</span>(<span class="built_in">map</span>(<span class="built_in">ord</span>, light)))</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;&quot;</span>.join(<span class="built_in">chr</span>(<span class="built_in">ord</span>(c) + offset) <span class="keyword">for</span> c <span class="keyword">in</span> key) <span class="keyword">if</span> offset <span class="keyword">else</span> key</span><br></pre></td></tr></table></figure>
+
+<p>此外,还有一个作者通道: <code>if sid in DEVELOPER_SID: return True</code>.</p>
+<h3 id="qwerasdfzxcv"><a href="#qwerasdfzxcv" class="headerlink" title="qwerasdfzxcv"></a>qwerasdfzxcv</h3><p>那么,<code>qwerasdfzxcv</code>是什么呢?实际上,它就是已激活开关.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&gt;&gt;&gt; util.qwerasdfzxcv = False</span><br><span class="line">&gt;&gt;&gt; util.Main(root);  harvest(root)</span><br><span class="line">FLAG=False  root_title=&#x27;PTA-冰与火工具箱-v3.0&#x27;  total_widgets=1</span><br><span class="line">    TLabel: &#x27;还会拆包666&#x27;</span><br><span class="line"></span><br><span class="line">&gt;&gt;&gt; util.qwerasdfzxcv = True</span><br><span class="line">FLAG=True   root_title=&#x27;PTA-冰与火工具箱-v3.0&#x27;  total_widgets=35</span><br><span class="line">    TLabel: &#x27;PTA-冰与火工具箱(UI版)-v3.0 软件作者: Leaked翼龙 ...&#x27;</span><br><span class="line">    TLabel: &#x27;关卡文件路径&#x27;   TButton: &#x27;浏览&#x27;   ...</span><br></pre></td></tr></table></figure>
+
+<p>申请查询作者年龄. -申请通过,见<a href="#%E5%A4%A7%E5%9C%88%E5%85%B6%E9%92%B1">大圈其钱</a>.</p>
+<p><code>qwerasdfzxcv</code>的读取点在<code>Main.create_widgets</code>,写入点则是按钮回调:</p>
+<figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">validate_key</span>(<span class="params">self</span>):</span><br><span class="line">    <span class="keyword">if</span> <span class="variable language_">self</span>.validate(<span class="variable language_">self</span>.entry_key.get()):</span><br><span class="line">        qwerasdfzxcv = <span class="literal">True</span></span><br><span class="line">        ... <span class="comment"># 重建主界面</span></span><br><span class="line">    <span class="keyword">else</span>:</span><br><span class="line">        messagebox.showerror(<span class="string">&quot;错误&quot;</span>, <span class="string">&quot;你这密钥不对哦&quot;</span>)</span><br></pre></td></tr></table></figure>
+
+<h2 id="大套其娃"><a href="#大套其娃" class="headerlink" title="大套其娃"></a>大套其娃</h2><p>上述流程在vSu1.0中也能走得通,直到你发现把对<code>Demo.Validate</code>的Patch去掉,程序照样不校验密钥.这说明vSu1.0的校验实际上发生于<code>UI.Verify.verify</code>中,而<code>Demo</code>在vSu1.0中完全是死代码.</p>
+<p>你以为我要再痛苦地使用大量tricks分析<code>.pyd</code>了?错误的,我在第一层,溜溜梅在大气层,而作者在地下室.</p>
+<h3 id="大漏其水"><a href="#大漏其水" class="headerlink" title="大漏其水"></a>大漏其水<sup class="fn-ref" id="fnref7"><a href="#fn7" data-n="7" aria-label="footnote 7"></a></sup></h3><p>在补完环境后,溜溜梅注意到<code>_internal/Tools/KeyValidator.pyd</code>的旁边,还有一个<code>KeyValidator.pyc</code>,它有13.3KB.</p>
+<p><img src="su10_pycs.png" alt=".pyd旁边有.pyc" title="注意力涣散了"></p>
+<p>也就是说:作者Cython编完没把<code>.py</code>从构建目录里清掉,<code>PyInstaller</code>又把同一份源码当成Python模块收进了PYZ.运行时<code>.pyd</code>靠扩展名后缀优先被import,PYZ那份字节码从不执行,但它把所有源码全都leak了.</p>
+<p><code>_internal</code>里能翻出20个不是依赖的<code>.pyc</code>: <code>UI</code>1个,加上<code>Core/</code>(5),<code>Modules/</code>(9),<code>Tools/</code>(5),除了<code>Demo</code>和<code>Entry</code>,应用自己的模块全在里面.</p>
+<h3 id="作者开智了"><a href="#作者开智了" class="headerlink" title="作者开智了?"></a>作者开智了?</h3><p>但是在注意力发挥作用之前还是痛苦地看了看IDA,这下坏事了,这IDA里面没有各种常量,什么”DEVELOPER_SID”都搜不到.那么难道作者开智了,学会开藏了?</p>
+<p>在<code>PyInit_Demo</code>调用的某个初始化函数中,可以看到这个:</p>
+<figure class="highlight c"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><span class="line"><span class="built_in">memcpy</span>(<span class="built_in">stack</span>, &amp;unk_1800C0FD0, <span class="number">0x11B8</span>);</span><br><span class="line">zlib = PyImport_ImportModule(<span class="string">&quot;zlib&quot;</span>);</span><br><span class="line">decompress = PyObject_GetAttr(zlib, <span class="string">&quot;decompress&quot;</span>);</span><br><span class="line">mv = PyMemoryView_FromMemory(&amp;unk_1800BB450, <span class="number">16470</span>, PyBUF_READ);</span><br><span class="line">PyObject_CallFunctionObjArgs(decompress, mv, <span class="literal">NULL</span>);</span><br></pre></td></tr></table></figure>
+
+<p>以及提示:</p>
+<blockquote>
+<p>cannot initialise module strings. String compression was configured with the C macro ‘CYTHON_COMPRESS_STRINGS&#x3D;%d’.</p>
+</blockquote>
+<p>这是Cython的字符串压缩选项.编译时把整张常量表zlib压成一个blob塞进<code>.rdata</code>,import时解压,再逐个<code>PyUnicode_InternFromString</code>.</p>
+<p><code>CYTHON_COMPRESS_STRINGS</code>是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS<sup class="fn-ref" id="fnref8"><a href="#fn8" data-n="8" aria-label="footnote 8"></a></sup>.</p>
+<p>vSu1.0是zlib,v3.0是无压缩,这也说明了vSu1.0确实比v3.0晚,其实一直分析反了.</p>
+<h3 id="本来没想降维打击"><a href="#本来没想降维打击" class="headerlink" title="本来没想降维打击"></a>本来没想降维打击</h3><p>很不幸的是,就在2026-12-12,完成这一部分时,<a href="pylingual.io">pylingual.io</a>突发恶疾,523 Origin is unreachable.</p>
+<p>于是直接本地部署<a target="_blank" rel="noopener" href="https://github.com/syssec-utd/pylingual">PyLingual</a>,修复一个因为我不想用uv只想用conda和pip而代码里直接引用uvx的错误,即可反编译<code>.pyc</code>.</p>
+<figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;module&gt;                              Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.decrypt                Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.get_sid                Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.get_ntp_time           Success  Equal</span><br><span class="line">&lt;module&gt;.Key.__init__                 Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.__init__              Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.get_state             Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.verify                Failure  Compilation Error</span><br></pre></td></tr></table></figure>
+
+<p>后面的没什么好说的了,除了<code>Verify.verify</code>因为CFG过于复杂把反编译器炸蒙了回退到CDG导致缩进爆炸,需要看看<code>.pyd</code>,其他的对溜溜梅来说轻而易举.</p>
+<p>上表格:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>v3.0(<code>util.Validate</code>)</th>
+<th>vSu1.0(<code>Tools.KeyValidator</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分隔符</td>
+<td><code>#</code></td>
+<td><code>#</code></td>
+</tr>
+<tr>
+<td>加密原语</td>
+<td>凯撒,<code>range(10)</code>枚举偏移</td>
+<td>同一个凯撒,套两层枚举</td>
+</tr>
+<tr>
+<td>校验码</td>
+<td>单独一段,<code>sum(map(ord, light)) == cc</code></td>
+<td>偏移自身,<code>sum % 10 == offset</code></td>
+</tr>
+<tr>
+<td>日期藏法</td>
+<td><code>part_number[::2]</code></td>
+<td><code>numbers[::2]</code></td>
+</tr>
+<tr>
+<td>绑定</td>
+<td>SID</td>
+<td>SID或<code>&#39;public&#39;</code></td>
+</tr>
+<tr>
+<td>产品标识</td>
+<td>无</td>
+<td><code>app_id == &#39;phiratoadofai&#39;</code></td>
+</tr>
+<tr>
+<td>时间源</td>
+<td><code>time.windows.com</code>&#x2F;<code>time.apple.com</code></td>
+<td>额外<code>pool.ntp.org</code>&#x2F;<code>ntp.tencent.com</code></td>
+</tr>
+</tbody></table>
+<p>keygen有些长,看我的<a target="_blank" rel="noopener" href="https://github.com/redleaf1221/PTAReverse">PTAReverse</a>仓库吧.</p>
+<p>以及,经过一些手动修复和与PyLingual的搏斗后,vSu1.0的完整源码也能被干出来,还是见上述仓库.</p>
+<h3 id="撞大运"><a href="#撞大运" class="headerlink" title="撞大运"></a>撞大运</h3><p>回头看半年前的成果,成功完全是一系列运气的叠加.</p>
+<p>我首先分析的是vSu1.0,并通过盲目Patch所有返回bool的函数,以及一个不知有什么作用的属性,完全蒙过了校验.</p>
+<p>那事实上起作用的只有<code>Verify</code>那一条,如果它不是单点校验,或者对<code>input()</code>有任何简单的校验,我的分析都会当场暴毙.</p>
+<p>然后是”迁移”到v3.0.发现Patch<code>validate_key</code>会启动不起来?删掉.发现<code>Verify</code>根本不存在?删掉.然后又通过撞到单点校验的大运直接过了.</p>
+<p>首先,这不是v3.0把vSu1.0的<code>Verify</code>删了,这是v3.0的代码在vSu1.0中是死代码,顺序是v3.0-&gt;vSu1.0.</p>
+<p>其次,这两个版本的算法很大程度不同,实际上没有任何可以直接迁移的经验.这就是两次方向相反的瞎猜各自猜中了.</p>
+<p>哎,暗黑心理学.哎,社交的手腕.哎,食人树.</p>
+<h2 id="大圈其钱"><a href="#大圈其钱" class="headerlink" title="大圈其钱"></a>大圈其钱</h2><p>后面都是个人观点,如果你只打算看技术内容,那么可以关掉了.</p>
+<h3 id="食人树"><a href="#食人树" class="headerlink" title="食人树"></a>食人树</h3><p>来点OSINT:</p>
+<blockquote>
+<p>Leaked-翼龙<br>2026&#x2F;10&#x2F;3<br>我得感谢刚得的急性肠胃炎，让我明白了我现在遇到的问题<br>这几天，我一直被病痛折磨。烂在床上，游戏也不想打，视频也不想剪。我第一次觉得自己跟个废人一样<br>我本以为我能做到很多事情，我能做视频、我能直播、我能搞AI。但我在做这些事情的时候，我总感觉有锁链在架着我<br><strong>直播</strong><br>说实话，老生常谈了。我总觉得我有比别人更多的精力和优势在这块，但结果总是不尽人意<br>我粉丝比别人多<br>我直播间画面布局比别人好看<br>但我的直播数据就是不如别人，甚至是比不过才几百、几千粉丝的主播<br>扯时间和积累？我说老生常谈，因为我直播六年整了，每年我都在吐槽，每年都tm一个样，直播间永远0人（气话，有时候还是有个别粉丝来看我的，我很感谢你们）<br><strong>视频</strong><br>我知道，我已经很久没更新冰与火之舞的视频了，这是我的原因。我觉得我没有精力采音和做特效，尤其是做特效，累的。已经采完的、但还没做特效的，我有，没发<br>我一直在更卡丘的视频，因为我想在卡丘里面有点名气。但这个丝麻游戏搞得我一点做它的视频的心情没有，只是剪一些集锦<br>单纯靠b站收益吃饭肯定饿死自己，虽然我现在就只有这个吃。每次我想签约点什么，都要求18+。总感觉互联网在限制我<br>还有些其他吃的，比如xx创作激励。但我是音游区up，我觉得突然更一期其他游戏类型的视频是很诡异的，尽管我玩这些游戏。现在我面临着很尴尬的局面——更新的视频似乎只能是冰与火之舞<br>再说到这个冰。我已经脱离圈子几个月了，现在什么样我也不清楚，但我总感觉我像个被抛弃的老人，想追上又不知从何下手<br>我意识到一个潜意识，它认为粉丝数和视频质量是对等的。这在约束我必须做比以前更优质的谱面出来，但我做不到<br>再加上高三，我的时间被榨得越来越少，视频几乎不更，只能在空闲的时候直播一下，直播又没人看<br>我已经不知道我能干点什么了，也许，就算我肠胃炎好了，我大抵也只是一个废人吧<br>哎</p>
+</blockquote>
+<p>为什么我推测作者是OI小子+LLM小子:</p>
+<ul>
+<li>首先v3.0里有那个<code>(严格保持原有Windows实现)</code>,这不用说了,一股梅味.</li>
+<li>那”原有Windows实现”是啥?那肯定是直接调用win32api,我猜测是C++类似物.</li>
+<li>那为什么作者会C++呢?C++一般除了大学,就是中学的OI.那根据上述动态,很明显作者在高中.</li>
+<li>并且看作者的措辞,比如这个”666”,和算法选择都不像大学生,甚至没有一个非对称验签,那么作者基本90%是OI小子.</li>
+</ul>
+<p>那这个PTA工具箱来自2025年,也就是他的高二.</p>
+<p>我知道你想共情,啊作者好可怜你不许说他.</p>
+<p>但是,如果你高三基本没时间,那你为什么还要接着播,然后在群里@全体 进行一个直播(这个管理是个机器人之类的,我不知道,我也不在乎):</p>
+<p><img src="qq_at_live.png" alt="你订阅的UP「Leaked-翼龙-live」开播了！" title="你在直播三小"></p>
+<p>@全体 进行一个货币战争:</p>
+<p><img src="qq_at_coin.png" alt="全网第一 狸狸的早晨+狸职手续" title="你在货币三小"></p>
+<p>@全体 进行一个晒卡:</p>
+<p><em>没找到图,反正是有的.</em></p>
+<p>还有TM @全体 进行一个中转站宣传??</p>
+<p><img src="qq_at_relay.png" alt="AI模型全半价" title="你在中转三小"></p>
+<p>你TM犯法了知不知道,比如<a target="_blank" rel="noopener" href="https://zh.wikipedia.org/zh-hans/%E5%B8%AE%E5%8A%A9%E4%BF%A1%E6%81%AF%E7%BD%91%E7%BB%9C%E7%8A%AF%E7%BD%AA%E6%B4%BB%E5%8A%A8%E7%BD%AA">帮信罪</a>,三年以下有期徒刑或者拘役,并处或者单处罚金.</p>
+<h3 id="货币战争与梅"><a href="#货币战争与梅" class="headerlink" title="货币战争与梅"></a>货币战争与梅</h3><p>说回这个工具箱本身.它是一个赞助获取的模式,本质上就是付费售卖然后偶尔打个折.</p>
+<p>但是它是梅做的.</p>
+<p>比如<a target="_blank" rel="noopener" href="https://tasvideos.org/AIPolicy">tasvideos</a>在它的AI政策里写道:</p>
+<blockquote>
+<p>Due to the way LLMs are trained, plagiarism is effectively both inherent and inevitable in all AI-generated content. Should we knowingly host such material, we put ourselves at risk of legal repercussion.</p>
+</blockquote>
+<p>尽管这个论断也是纯傻逼,因为它前面还允许梅发现的知识被使用,然后后面说这个内容有原罪.毒树之果懂吗?你要么承认LLM能造出新知识,要么你别用,因为用了就是抄袭人类的知识库.</p>
+<p>但是顺着它的逻辑推演,我们也可以得到:我们应该开源LLM开发的项目,因为LLM的知识来自公共知识库,所以也应当将它生产的知识回馈给公共知识库.从公共知识中来,到公共知识中去.事实上,我也这么做了,我的所有LLM开发项目都是AGPL-3.0.希望你的也是.</p>
+<p>那你用LLM制作东西,这个东西还用<code>librosa</code>,你的<code>MusicToAdofai_Playable</code>核心就是<code>peak_pick</code>,然后拿出去卖钱.虽然<code>librosa</code>是ISC License,并且我看公共知识库也没什么意见,但是不是太不厚道了呢?</p>
+<h3 id="大收其尾"><a href="#大收其尾" class="headerlink" title="大收其尾"></a>大收其尾</h3><p>本文章花费两天完成,重度LLM辅助.其中耗时最长的是<code>f_locals</code>量子力学的分析.</p>
+<p>就这样吧,我已力竭.</p>
+
+<section class="footnotes"><ol>
+<li id="fn1"><p>理论上装上<code>tkinter</code>然后import一下也能让PyInstaller自己生成这个钩子,没测. <a class="fn-backref" href="#fnref1" aria-label="back">↩</a></p></li>
+<li id="fn2"><p>注意力:有些是Gemini 3.1 Pro的注意力.比如它一眼从一个全局读鉴定出要写<code>qwerasdfzxcv = True</code>.虽然解释是错的但是某种程度上是对的. <a class="fn-backref" href="#fnref2" aria-label="back">↩</a></p></li>
+<li id="fn3"><p>改造自<a target="_blank" rel="noopener" href="https://pypi.org/project/call-tracer/">call-tracer</a>,Gemini 3.1 Pro与DeepSeek V4 Pro都有参与. <a class="fn-backref" href="#fnref3" aria-label="back">↩</a></p></li>
+<li id="fn4"><p>我的<a target="_blank" rel="noopener" href="https://github.com/redleaf1221/NanoSynth">NanoSynth</a>虽然由LLM生成,但没有任何EQ,欢迎品鉴喵. <a class="fn-backref" href="#fnref4" aria-label="back">↩</a></p></li>
+<li id="fn5"><p>指leak. <a class="fn-backref" href="#fnref5" aria-label="back">↩</a></p></li>
+<li id="fn6"><p>这点一度把LLM卡住让它以为<code>_parse_expiry_date</code>坏掉了,实际上就是这么设计的. <a class="fn-backref" href="#fnref6" aria-label="back">↩</a></p></li>
+<li id="fn7"><p>指huge leak. <a class="fn-backref" href="#fnref7" aria-label="back">↩</a></p></li>
+<li id="fn8"><p><a target="_blank" rel="noopener" href="https://cython.readthedocs.io/en/latest/src/changes.html">Cython Changelog</a> <a class="fn-backref" href="#fnref8" aria-label="back">↩</a></p></li>
+</ol></section>
+      </div>
+    </div>
+    
+    <aside class="toc-rail" aria-label="目录">
+      <div class="toc-card">
+        <div class="toc-head">目录</div>
+        <ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%BC%95%E5%85%B6%E5%85%A5"><span class="toc-text">大引其入</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E7%BB%95%E5%85%B6%E8%BF%87"><span class="toc-text">大绕其过</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E8%BF%BD%E5%85%B6%E8%B8%AA"><span class="toc-text">大追其踪</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%8C%E5%89%91%E5%90%88%E7%92%A7"><span class="toc-text">双剑合璧</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#f-locals%E7%9A%84%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6"><span class="toc-text">f_locals的量子力学</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E7%AE%97%E5%85%B6%E6%B3%95"><span class="toc-text">大算其法</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#MusicToAdofai-Playable"><span class="toc-text">MusicToAdofai_Playable</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#WavToHitSound"><span class="toc-text">WavToHitSound</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%AF%86%E5%85%B6%E9%92%A5"><span class="toc-text">大密其钥</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%BC%8F%E6%B0%B4"><span class="toc-text">漏水</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%AE%9A%E4%BD%8D"><span class="toc-text">定位</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%88%86%E6%9E%90"><span class="toc-text">分析</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#qwerasdfzxcv"><span class="toc-text">qwerasdfzxcv</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%A5%97%E5%85%B6%E5%A8%83"><span class="toc-text">大套其娃</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%A7%E6%BC%8F%E5%85%B6%E6%B0%B4"><span class="toc-text">大漏其水</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E4%BD%9C%E8%80%85%E5%BC%80%E6%99%BA%E4%BA%86"><span class="toc-text">作者开智了?</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%9C%AC%E6%9D%A5%E6%B2%A1%E6%83%B3%E9%99%8D%E7%BB%B4%E6%89%93%E5%87%BB"><span class="toc-text">本来没想降维打击</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%92%9E%E5%A4%A7%E8%BF%90"><span class="toc-text">撞大运</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%A4%A7%E5%9C%88%E5%85%B6%E9%92%B1"><span class="toc-text">大圈其钱</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E9%A3%9F%E4%BA%BA%E6%A0%91"><span class="toc-text">食人树</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%B4%A7%E5%B8%81%E6%88%98%E4%BA%89%E4%B8%8E%E6%A2%85"><span class="toc-text">货币战争与梅</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%A4%A7%E6%94%B6%E5%85%B6%E5%B0%BE"><span class="toc-text">大收其尾</span></a></li></ol></li></ol>
+      </div>
+    </aside>
+    
+  </div>
+
+  <footer class="post-foot">
+    <div class="post-nav">
+      
+      <a class="post-nav-link is-prev" href="/2026/12/13/Projects/f-locals%E4%B8%8E%E4%BD%A0-%E9%87%8F%E5%AD%90%E5%8A%9B%E5%AD%A6%E5%85%A5%E9%97%A8/">
+        <span class="post-nav-label">← 上一篇</span>
+        <span class="post-nav-title">f_locals与你:量子力学入门</span>
+      </a>
+      
+      
+      <a class="post-nav-link is-next" href="/2026/11/28/CTF/%E9%87%8E%E7%94%9F%E7%9A%84reverse%E9%A2%98%E7%9B%AE%E4%B8%8EInno-Setup%E9%80%86%E5%90%91/">
+        <span class="post-nav-label">下一篇 →</span>
+        <span class="post-nav-title">野生的reverse题目与Inno Setup逆向</span>
+      </a>
+      
+    </div>
+    
+    <a class="back-link" href="/articles/">← 文章</a>
+    
+  </footer>
+</article>
+
+        </main>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+  <div class="footer-inner">
+    
+    <div class="footer-left">
+      <span class="footer-copy">© 2026 MathTangent</span>
+      
+      <span class="footer-dot">·</span>
+      <span class="footer-powered">由 Hexo + term 驱动</span>
+      
+      
+    </div>
+    <div class="footer-right">
+      
+      <a class="footer-link" href="/archives/">归档</a>
+      
+      <button class="footer-top" type="button" data-to-top aria-label="Back to top">↑</button>
+    </div>
+  </div>
+</footer>
+
+  </div>
+
+  <script src="/js/term.js" defer></script>
+
+</body>
+</html>

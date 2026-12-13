@@ -192,13 +192,24 @@
         }
 
         if (opts.push !== false) {
-          try { history.pushState({ path: target }, '', target); } catch (e) { /* ignore */ }
+          var url = target + (opts.hash || '');
+          try { history.pushState({ path: target }, '', url); } catch (e) { /* ignore */ }
         }
 
         renderTabs();
         syncNav(target);
         syncSidebar(kind);
         initPage();
+
+        // a link to another post can point at a heading inside it
+        var anchor = opts.hash ? document.getElementById(decodeURIComponent(opts.hash.slice(1))) : null;
+        if (anchor) {
+          var margin = parseFloat(window.getComputedStyle(anchor).scrollMarginTop) || 0;
+          var top = anchor.getBoundingClientRect().top + window.scrollY - margin;
+          window.scrollTo({ top: top, behavior: 'instant' });
+          return;
+        }
+
         window.scrollTo(0, typeof opts.scroll === 'number' ? opts.scroll : 0);
       })
       .catch(function () {
@@ -290,7 +301,7 @@
 
     if (window.innerWidth <= 1024) setSidebar(false);
 
-    navigate(url.pathname, { force: true });
+    navigate(url.pathname, { force: true, hash: url.hash });
   }, false);
 
   window.addEventListener('popstate', function () {
@@ -299,7 +310,12 @@
     if (path === currentPath) return;
 
     var tab = find(path);
-    navigate(location.pathname, { push: false, force: true, scroll: (tab && tab.scroll) || 0 });
+    navigate(location.pathname, {
+      push: false,
+      force: true,
+      scroll: (tab && tab.scroll) || 0,
+      hash: location.hash
+    });
   });
 
   /* ---------------- per-page init ---------------- */
@@ -445,12 +461,14 @@
 
   var tocState = { entries: [], links: [] };
   var tocObserver = null;
+  var tocPending = ''; // the heading the reader just clicked, see paintTOC()
 
   function initTOC() {
     var pane = paneEl();
     var content = pane ? pane.querySelector('#post-body') : null;
     var links = pane ? [].slice.call(pane.querySelectorAll('.toc-link')) : [];
     tocState = { entries: [], links: [] };
+    tocPending = '';
     if (!content || !links.length) return;
 
     var entries = [];
@@ -507,6 +525,24 @@
       active = entries[entries.length - 1];
     }
 
+    // The heading the reader clicked wins while it is on screen. A jump is not
+    // always honoured (the page can run out of scroll before the heading
+    // reaches the reading line), so position alone would keep the previous
+    // entry lit. Once the reader scrolls that heading out of view, position
+    // takes over again.
+    if (tocPending) {
+      var found = false;
+      for (var k = 0; k < entries.length; k += 1) {
+        if (entries[k].id !== tocPending) continue;
+        found = true;
+        var rect = entries[k].el.getBoundingClientRect();
+        if (rect.bottom > 0 && rect.top < window.innerHeight) active = entries[k];
+        else tocPending = '';
+        break;
+      }
+      if (!found) tocPending = '';
+    }
+
     tocState.links.forEach(function (link) {
       link.classList.remove('is-active', 'is-ancestor');
     });
@@ -544,6 +580,21 @@
   }
   window.addEventListener('scroll', onTOCScroll, { passive: true });
   window.addEventListener('resize', onTOCScroll);
+
+  // A click on a TOC entry pins that entry until the reader scrolls somewhere
+  // else, so the jump cannot leave the previous item highlighted.
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('.toc-link') : null;
+    if (!link) return;
+    var href = link.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return;
+    tocPending = decodeURIComponent(href.slice(1));
+    paintTOC();
+  });
+
+  ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
+    window.addEventListener(type, function () { tocPending = ''; }, { passive: true });
+  });
 
   function initCopy() {
     var blocks = [].slice.call(document.querySelectorAll('.post-body figure.highlight, .post-body > pre'));
