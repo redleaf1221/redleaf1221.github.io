@@ -343,7 +343,7 @@
       
       <span class="meta-item">更新于 <time datetime="2026-12-13T13:12:10.000Z">2026-12-13</time></span>
       
-      <span class="meta-item">约 19 分钟</span>
+      <span class="meta-item">约 20 分钟</span>
     </div>
     
     <div class="post-tags">
@@ -596,7 +596,9 @@
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">TABLE = <span class="string">&quot;abcdefghij&quot;</span></span><br><span class="line"></span><br><span class="line"><span class="keyword">def</span> <span class="title function_">build</span>(<span class="params">issue_date, days, sid, offset=<span class="number">0</span></span>):</span><br><span class="line">    x = <span class="string">&quot;&quot;</span>.join(issue_date[i // <span class="number">2</span>] <span class="keyword">if</span> i % <span class="number">2</span> == <span class="number">0</span> <span class="keyword">else</span> <span class="string">&quot;0&quot;</span> <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">16</span>))</span><br><span class="line">    letters = <span class="string">&quot;&quot;</span>.join(TABLE[<span class="built_in">int</span>(c)] <span class="keyword">for</span> c <span class="keyword">in</span> x)</span><br><span class="line">    part_main = <span class="string">&quot;&quot;</span>.join(x[i] + letters[-<span class="number">1</span> - i] <span class="keyword">for</span> i <span class="keyword">in</span> <span class="built_in">range</span>(<span class="number">16</span>))</span><br><span class="line">    light = <span class="string">f&quot;<span class="subst">&#123;part_main&#125;</span>#<span class="subst">&#123;days&#125;</span>#<span class="subst">&#123;<span class="built_in">sum</span>(<span class="built_in">int</span>(c) <span class="keyword">for</span> c <span class="keyword">in</span> x)&#125;</span>#<span class="subst">&#123;sid&#125;</span>&quot;</span></span><br><span class="line">    key = light + <span class="string">&quot;#&quot;</span> + <span class="built_in">str</span>(<span class="built_in">sum</span>(<span class="built_in">map</span>(<span class="built_in">ord</span>, light)))</span><br><span class="line">    <span class="keyword">return</span> <span class="string">&quot;&quot;</span>.join(<span class="built_in">chr</span>(<span class="built_in">ord</span>(c) + offset) <span class="keyword">for</span> c <span class="keyword">in</span> key) <span class="keyword">if</span> offset <span class="keyword">else</span> key</span><br></pre></td></tr></table></figure>
 
 <p>此外,还有一个作者通道: <code>if sid in DEVELOPER_SID: return True</code>.</p>
-<h3 id="qwerasdfzxcv"><a href="#qwerasdfzxcv" class="headerlink" title="qwerasdfzxcv"></a>qwerasdfzxcv</h3><p>那么,<code>qwerasdfzxcv</code>是什么呢?实际上,它就是已激活开关.</p>
+<h3 id="qwerasdfzxcv"><a href="#qwerasdfzxcv" class="headerlink" title="qwerasdfzxcv"></a>qwerasdfzxcv</h3><p>那么,<code>qwerasdfzxcv</code>是什么呢?实际上,它就是已激活开关<sup class="fn-ref" id="fnref7"><a href="#fn7" data-n="7" aria-label="footnote 7"></a></sup>.</p>
+<p><img src="su10_30_666.png" alt="qwerasdfzxcv&#x3D;False时显示&quot;还会拆包666&quot;" title="乐乐"></p>
+<p><img src="su10_30_success.png" alt="qwerasdfzxcv&#x3D;True时成功初始化" title="不乐乐"></p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><span class="line">&gt;&gt;&gt; util.qwerasdfzxcv = False</span><br><span class="line">&gt;&gt;&gt; util.Main(root);  harvest(root)</span><br><span class="line">FLAG=False  root_title=&#x27;PTA-冰与火工具箱-v3.0&#x27;  total_widgets=1</span><br><span class="line">    TLabel: &#x27;还会拆包666&#x27;</span><br><span class="line"></span><br><span class="line">&gt;&gt;&gt; util.qwerasdfzxcv = True</span><br><span class="line">FLAG=True   root_title=&#x27;PTA-冰与火工具箱-v3.0&#x27;  total_widgets=35</span><br><span class="line">    TLabel: &#x27;PTA-冰与火工具箱(UI版)-v3.0 软件作者: Leaked翼龙 ...&#x27;</span><br><span class="line">    TLabel: &#x27;关卡文件路径&#x27;   TButton: &#x27;浏览&#x27;   ...</span><br></pre></td></tr></table></figure>
 
 <p>申请查询作者年龄. -申请通过,见<a href="#%E5%A4%A7%E5%9C%88%E5%85%B6%E9%92%B1">大圈其钱</a>.</p>
@@ -605,7 +607,7 @@
 
 <h2 id="大套其娃"><a href="#大套其娃" class="headerlink" title="大套其娃"></a>大套其娃</h2><p>上述流程在vSu1.0中也能走得通,直到你发现把对<code>Demo.Validate</code>的Patch去掉,程序照样不校验密钥.这说明vSu1.0的校验实际上发生于<code>UI.Verify.verify</code>中,而<code>Demo</code>在vSu1.0中完全是死代码.</p>
 <p>你以为我要再痛苦地使用大量tricks分析<code>.pyd</code>了?错误的,我在第一层,溜溜梅在大气层,而作者在地下室.</p>
-<h3 id="大漏其水"><a href="#大漏其水" class="headerlink" title="大漏其水"></a>大漏其水<sup class="fn-ref" id="fnref7"><a href="#fn7" data-n="7" aria-label="footnote 7"></a></sup></h3><p>在补完环境后,溜溜梅注意到<code>_internal/Tools/KeyValidator.pyd</code>的旁边,还有一个<code>KeyValidator.pyc</code>,它有13.3KB.</p>
+<h3 id="大漏其水"><a href="#大漏其水" class="headerlink" title="大漏其水"></a>大漏其水<sup class="fn-ref" id="fnref8"><a href="#fn8" data-n="8" aria-label="footnote 8"></a></sup></h3><p>在补完环境后,溜溜梅注意到<code>_internal/Tools/KeyValidator.pyd</code>的旁边,还有一个<code>KeyValidator.pyc</code>,它有13.3KB.</p>
 <p><img src="su10_pycs.png" alt=".pyd旁边有.pyc" title="注意力涣散了"></p>
 <p>也就是说:作者Cython编完没把<code>.py</code>从构建目录里清掉,<code>PyInstaller</code>又把同一份源码当成Python模块收进了PYZ.运行时<code>.pyd</code>靠扩展名后缀优先被import,PYZ那份字节码从不执行,但它把所有源码全都leak了.</p>
 <p><code>_internal</code>里能翻出20个不是依赖的<code>.pyc</code>: <code>UI</code>1个,加上<code>Core/</code>(5),<code>Modules/</code>(9),<code>Tools/</code>(5),除了<code>Demo</code>和<code>Entry</code>,应用自己的模块全在里面.</p>
@@ -618,7 +620,7 @@
 <p>cannot initialise module strings. String compression was configured with the C macro ‘CYTHON_COMPRESS_STRINGS&#x3D;%d’.</p>
 </blockquote>
 <p>这是Cython的字符串压缩选项.编译时把整张常量表zlib压成一个blob塞进<code>.rdata</code>,import时解压,再逐个<code>PyUnicode_InternFromString</code>.</p>
-<p><code>CYTHON_COMPRESS_STRINGS</code>是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS<sup class="fn-ref" id="fnref8"><a href="#fn8" data-n="8" aria-label="footnote 8"></a></sup>.</p>
+<p><code>CYTHON_COMPRESS_STRINGS</code>是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS<sup class="fn-ref" id="fnref9"><a href="#fn9" data-n="9" aria-label="footnote 9"></a></sup>.</p>
 <p>vSu1.0是zlib,v3.0是无压缩,这也说明了vSu1.0确实比v3.0晚,其实一直分析反了.</p>
 <h3 id="本来没想降维打击"><a href="#本来没想降维打击" class="headerlink" title="本来没想降维打击"></a>本来没想降维打击</h3><p>很不幸的是,就在2026-12-12,完成这一部分时,<a href="pylingual.io">pylingual.io</a>突发恶疾,523 Origin is unreachable.</p>
 <p>于是直接本地部署<a target="_blank" rel="noopener" href="https://github.com/syssec-utd/pylingual">PyLingual</a>,修复一个因为我不想用uv只想用conda和pip而代码里直接引用uvx的错误,即可反编译<code>.pyc</code>.</p>
@@ -721,8 +723,9 @@
 <li id="fn4"><p>我的<a target="_blank" rel="noopener" href="https://github.com/redleaf1221/NanoSynth">NanoSynth</a>虽然由LLM生成,但没有任何EQ,欢迎品鉴喵. <a class="fn-backref" href="#fnref4" aria-label="back">↩</a></p></li>
 <li id="fn5"><p>指leak. <a class="fn-backref" href="#fnref5" aria-label="back">↩</a></p></li>
 <li id="fn6"><p>这点一度把LLM卡住让它以为<code>_parse_expiry_date</code>坏掉了,实际上就是这么设计的. <a class="fn-backref" href="#fnref6" aria-label="back">↩</a></p></li>
-<li id="fn7"><p>指huge leak. <a class="fn-backref" href="#fnref7" aria-label="back">↩</a></p></li>
-<li id="fn8"><p><a target="_blank" rel="noopener" href="https://cython.readthedocs.io/en/latest/src/changes.html">Cython Changelog</a> <a class="fn-backref" href="#fnref8" aria-label="back">↩</a></p></li>
+<li id="fn7"><p>这两张图是在vSu1.0上利用死代码复现的v3.0界面. <a class="fn-backref" href="#fnref7" aria-label="back">↩</a></p></li>
+<li id="fn8"><p>指huge leak. <a class="fn-backref" href="#fnref8" aria-label="back">↩</a></p></li>
+<li id="fn9"><p><a target="_blank" rel="noopener" href="https://cython.readthedocs.io/en/latest/src/changes.html">Cython Changelog</a> <a class="fn-backref" href="#fnref9" aria-label="back">↩</a></p></li>
 </ol></section>
       </div>
     </div>
