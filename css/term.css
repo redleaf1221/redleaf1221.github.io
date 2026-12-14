@@ -1221,6 +1221,40 @@ sup.fn-ref a:hover { color: var(--bg); background: var(--accent); }
 }
 .post-body .fn-backref:hover { color: var(--accent); }
 
+/* preview card shown while hovering a [^1] marker (see term.js) */
+.fn-pop {
+  position: fixed;
+  z-index: 55;
+  max-width: min(340px, calc(100vw - 24px));
+  padding: 9px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  color: var(--fg-muted);
+  font-size: 13px;
+  line-height: 1.65;
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+.fn-pop[hidden] { display: none; }
+
+
+/* tables scroll inside their own box: a wide table must not widen the page
+   (the wrapper is inserted by initTables() in term.js) */
+.post-body .table-wrap,
+.post-lead .table-wrap {
+  margin: 1.6em 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+.post-body .table-wrap::-webkit-scrollbar { height: 8px; }
+.post-body .table-wrap::-webkit-scrollbar-thumb { background: var(--line-strong); border-radius: 4px; }
+.post-body .table-wrap::-webkit-scrollbar-track { background: transparent; }
+.post-body .table-wrap table,
+.post-lead .table-wrap table { margin: 0; }
+
 .post-body table { width: 100%; border-collapse: collapse; margin: 1.6em 0; font-size: 0.93em; }
 .post-body th,
 .post-body td { border: 1px solid var(--line); padding: 8px 12px; text-align: left; }
@@ -1594,6 +1628,7 @@ pre:hover .code-copy { opacity: 1; }
   body { background: #fff; color: #000; }
   .app-body { display: block; }
   .article-grid { display: block; }
+  .table-wrap { overflow: visible; }
 }
 
 /* ---------- 22. home welcome: prose + interactive shell ------------------ */

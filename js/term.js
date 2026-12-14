@@ -322,9 +322,33 @@
   function initPage() {
     initTOC();
     initCopy();
+    initTables();
     initSearch();
     initSidebarActive();
     initShell();
+  }
+
+  /**
+   * A table with several columns is wider than a phone screen. Without a
+   * scroll container the table widens the whole page while the prose keeps its
+   * old width, so the page gets a horizontal scrollbar and the text looks
+   * cropped. Wrapping each table lets it scroll on its own instead.
+   */
+  function initTables() {
+    var pane = paneEl();
+    if (!pane) return;
+
+    [].forEach.call(pane.querySelectorAll('.post-body table, .post-lead table'), function (table) {
+      // code blocks are laid out with a table too, and already scroll
+      if (table.closest('figure.highlight')) return;
+      var parent = table.parentNode;
+      if (parent && parent.classList && parent.classList.contains('table-wrap')) return;
+
+      var wrap = document.createElement('div');
+      wrap.className = 'table-wrap';
+      parent.insertBefore(wrap, table);
+      wrap.appendChild(table);
+    });
   }
 
   function initSidebarActive() {
@@ -595,6 +619,83 @@
   ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
     window.addEventListener(type, function () { tocPending = ''; }, { passive: true });
   });
+
+  /* ---------- footnote preview ---------- */
+  // Hovering (or tabbing to) a [^1] marker shows the note itself, so the
+  // reader does not have to jump to the bottom and back.
+  var fnPop = null;
+
+  function fnNoteFor(link) {
+    var href = link.getAttribute('href') || '';
+    if (href.charAt(0) !== '#') return null;
+    var note = document.getElementById(decodeURIComponent(href.slice(1)));
+    return note && note.closest('.footnotes') ? note : null;
+  }
+
+  function fnNoteText(note) {
+    var clone = note.cloneNode(true);
+    [].forEach.call(clone.querySelectorAll('.fn-backref'), function (arrow) { arrow.remove(); });
+    return clone.textContent.replace(/\s+/g, ' ').trim();
+  }
+
+  function fnPopEl() {
+    if (fnPop) return fnPop;
+    fnPop = document.createElement('div');
+    fnPop.className = 'fn-pop';
+    fnPop.setAttribute('role', 'tooltip');
+    fnPop.hidden = true;
+    document.body.appendChild(fnPop);
+    return fnPop;
+  }
+
+  function showFnPop(link) {
+    var note = fnNoteFor(link);
+    var text = note ? fnNoteText(note) : '';
+    if (!text) return;
+
+    var pop = fnPopEl();
+    pop.textContent = text;
+    pop.hidden = false;
+    pop.style.left = '0px';
+    pop.style.top = '0px';
+
+    var mark = link.getBoundingClientRect();
+    var box = pop.getBoundingClientRect();
+    var gap = 8;
+    var left = mark.left + mark.width / 2 - box.width / 2;
+    left = Math.max(8, Math.min(left, window.innerWidth - box.width - 8));
+    var top = mark.bottom + gap;
+    if (top + box.height > window.innerHeight - 8) top = mark.top - box.height - gap;
+    pop.style.left = Math.round(left) + 'px';
+    pop.style.top = Math.round(Math.max(8, top)) + 'px';
+  }
+
+  function hideFnPop() {
+    if (fnPop) fnPop.hidden = true;
+  }
+
+  function fnLinkOf(event) {
+    var node = event.target;
+    if (!node || !node.closest) return null;
+    return node.closest('sup.fn-ref a');
+  }
+
+  document.addEventListener('pointerover', function (event) {
+    var link = fnLinkOf(event);
+    if (link) showFnPop(link);
+  });
+  document.addEventListener('pointerout', function (event) {
+    if (fnLinkOf(event)) hideFnPop();
+  });
+  document.addEventListener('focusin', function (event) {
+    var link = fnLinkOf(event);
+    if (link) showFnPop(link);
+  });
+  document.addEventListener('focusout', hideFnPop);
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape') hideFnPop();
+  });
+  window.addEventListener('scroll', hideFnPop, { passive: true });
 
   function initCopy() {
     var blocks = [].slice.call(document.querySelectorAll('.post-body figure.highlight, .post-body > pre'));
