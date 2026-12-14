@@ -97,6 +97,12 @@ body {
   -webkit-font-smoothing: antialiased;
   display: flex;
   flex-direction: column;
+  /* The space taken by the two sticky bars. `--tabbar-h` is 0 on pages without
+     tabs, so this token follows the actual layout. */
+  --chrome-h: calc(var(--topbar-h) + var(--tabbar-h));
+  /* Where a heading lands after a TOC jump. The TOC script uses the same
+     value as its reading line, so the clicked entry is the active entry. */
+  --anchor-offset: calc(var(--chrome-h) + 20px);
 }
 
 body::before {
@@ -596,9 +602,9 @@ body.no-tabs { --tabbar-h: 0px; }
    as one screen replacing another rather than a long scroll. */
 .welcome {
   position: sticky;
-  top: calc(var(--topbar-h) + var(--tabbar-h) + 26px);
-  height: calc(100vh - var(--topbar-h) - var(--tabbar-h) - 26px);
-  height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 26px);
+  top: calc(var(--chrome-h) + 26px);
+  height: calc(100vh - var(--chrome-h) - 26px);
+  height: calc(100dvh - var(--chrome-h) - 26px);
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
@@ -734,7 +740,7 @@ body.no-tabs { --tabbar-h: 0px; }
   padding-top: 20px;
   background: var(--bg);
   /* jumping here from the "scroll down" link must clear the sticky bars */
-  scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 6px);
+  scroll-margin-top: calc(var(--chrome-h) + 6px);
 }
 
 .timeline-head {
@@ -1043,8 +1049,9 @@ body.no-tabs { --tabbar-h: 0px; }
 
 .toc-rail {
   position: sticky;
-  top: calc(var(--topbar-h) + var(--tabbar-h) + 22px);
-  max-height: calc(100vh - var(--topbar-h) - var(--tabbar-h) - 60px);
+  top: calc(var(--chrome-h) + 22px);
+  max-height: calc(100vh - var(--chrome-h) - 60px);
+  max-height: calc(100dvh - var(--chrome-h) - 60px);
   overflow-y: auto;
 }
 
@@ -1129,23 +1136,27 @@ body.no-tabs { --tabbar-h: 0px; }
 }
 .post-body > *:first-child { margin-top: 0; }
 
+.post-body h1,
 .post-body h2,
 .post-body h3,
 .post-body h4 {
   font-family: var(--mono);
   line-height: 1.42;
   letter-spacing: -0.012em;
-  scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 20px);
 }
+.post-body h1 { font-size: 1.62em; margin: 2.4em 0 0.8em; }
 .post-body h2 { font-size: 1.4em; margin: 2.2em 0 0.7em; padding-left: 13px; border-left: 3px solid var(--accent); }
 .post-body h3 { font-size: 1.16em; margin: 1.9em 0 0.6em; }
 .post-body h4 { font-size: 1.03em; margin: 1.6em 0 0.5em; color: var(--fg-muted); }
 
-/* a TOC jump should land the heading below the sticky bars, not behind them
-   (and above the reading line the scrollspy uses) */
+/* Every heading level can appear in the TOC (`toc.min_depth: auto`), so every
+   level gets the same jump offset. */
+.post-body h1,
 .post-body h2,
 .post-body h3,
-.post-body h4 { scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 2px); }
+.post-body h4,
+.post-body h5,
+.post-body h6 { scroll-margin-top: var(--anchor-offset); }
 
 .post-body p { margin: 0 0 1.15em; }
 
@@ -1182,7 +1193,7 @@ sup.fn-ref {
   font-size: 0.66em;
   line-height: 0;
   vertical-align: super;
-  scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 24px);
+  scroll-margin-top: calc(var(--chrome-h) + 24px);
 }
 sup.fn-ref a {
   display: inline-block;
@@ -1208,7 +1219,7 @@ sup.fn-ref a:hover { color: var(--bg); background: var(--accent); }
 .post-body .footnotes ol { margin: 0; padding-left: 1.7em; }
 .post-body .footnotes li {
   margin: 0.4em 0;
-  scroll-margin-top: calc(var(--topbar-h) + var(--tabbar-h) + 24px);
+  scroll-margin-top: calc(var(--chrome-h) + 24px);
 }
 .post-body .footnotes li::marker { color: var(--fg-dim); font-family: var(--mono); }
 .post-body .footnotes p { margin: 0 0 0.4em; }
@@ -1586,7 +1597,7 @@ pre:hover .code-copy { opacity: 1; }
   .welcome {
     position: static;
     height: auto;
-    min-height: calc(100dvh - var(--topbar-h) - var(--tabbar-h) - 26px);
+    min-height: calc(100dvh - var(--chrome-h) - 26px);
     padding-bottom: 54px;
   }
   .article-grid.has-toc { grid-template-columns: minmax(0, 1fr); }

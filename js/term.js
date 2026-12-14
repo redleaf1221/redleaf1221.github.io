@@ -483,94 +483,111 @@
     if (empty) empty.classList.toggle('is-hidden', !(q && hits === 0));
   }
 
-  var tocState = { entries: [], links: [] };
-  var tocObserver = null;
-  var tocPending = ''; // the heading the reader just clicked, see paintTOC()
+  /* ---------------- TOC ---------------- */
+
+  // The TOC markup is generated at build time (scripts/toc.js). The code below
+  // only answers one question: which entry is the section being read?
+  var toc = {
+    entries: [],      // [{ id, heading, link }]
+    rail: null,
+    line: 0,          // reading line in viewport pixels
+    current: null,    // the entry currently highlighted
+    frame: 0,
+    resizeObserver: null
+  };
 
   function initTOC() {
+    if (toc.resizeObserver) {
+      toc.resizeObserver.disconnect();
+      toc.resizeObserver = null;
+    }
+    if (toc.frame) {
+      window.cancelAnimationFrame(toc.frame);
+      toc.frame = 0;
+    }
+
+    toc.entries = [];
+    toc.rail = null;
+    toc.line = 0;
+    toc.current = null;
+
     var pane = paneEl();
     var content = pane ? pane.querySelector('#post-body') : null;
-    var links = pane ? [].slice.call(pane.querySelectorAll('.toc-link')) : [];
-    tocState = { entries: [], links: [] };
-    tocPending = '';
-    if (!content || !links.length) return;
+    var rail = pane ? pane.querySelector('.toc-rail') : null;
+    if (!content || !rail) return;
+    toc.rail = rail;
+
+    var links = [].slice.call(rail.querySelectorAll('.toc-link'));
+    links.forEach(function (link) {
+      link.classList.remove('is-active', 'is-ancestor');
+      link.removeAttribute('aria-current');
+    });
 
     var entries = [];
     links.forEach(function (link) {
-      link.classList.remove('is-active', 'is-ancestor');
       var href = link.getAttribute('href') || '';
       if (href.charAt(0) !== '#') return;
-      var id = decodeURIComponent(href.slice(1));
-      var el = document.getElementById(id);
-      if (!el || !content.contains(el)) return;
-      entries.push({ id: id, el: el, link: link });
+      var id;
+      try {
+        id = decodeURIComponent(href.slice(1));
+      } catch (e) {
+        return;
+      }
+      var heading = document.getElementById(id);
+      if (!heading || !content.contains(heading)) return;
+      entries.push({ id: id, heading: heading, link: link });
     });
+    if (!entries.length) return;
+    toc.entries = entries;
 
-    tocState = { entries: entries, links: links };
-    paintTOC();
+    // A heading jump and the reading line must agree. Read the jump offset the
+    // browser actually computed from CSS instead of repeating a magic number.
+    var offset = parseFloat(window.getComputedStyle(entries[0].heading).scrollMarginTop);
+    toc.line = (isFinite(offset) ? offset : 0) + 1;
 
-    // A scroll listener is not enough inside some embedding contexts (and it
-    // misses repaints when only the layout shifts), so also watch the reading
-    // line: any heading crossing it triggers a repaint.
-    if (tocObserver) tocObserver.disconnect();
-    tocObserver = null;
-    if ('IntersectionObserver' in window && entries.length) {
-      var band = Math.max(0, window.innerHeight - 112);
-      tocObserver = new IntersectionObserver(onTOCScroll, {
-        rootMargin: '-112px 0px -' + band + 'px 0px',
-        threshold: 0
-      });
-      entries.forEach(function (entry) { tocObserver.observe(entry.el); });
+    // Images and fonts can move headings without firing a scroll. Watching the
+    // body box catches those layout changes too.
+    if ('ResizeObserver' in window) {
+      toc.resizeObserver = new ResizeObserver(scheduleTOC);
+      toc.resizeObserver.observe(content);
     }
+
+    paintTOC();
   }
 
   /**
    * The current section is the last TOC heading above the reading line.
-   * Using TOC headings (not every heading) means sub-sections that are not in
-   * the TOC keep their parent marked instead of clearing the highlight, and
-   * the plain text between an h1 and its first h2 counts as the h1.
+   * TOC headings are used instead of every heading so sub-sections that are
+   * not in the TOC keep their parent marked.
    */
   function paintTOC() {
-    var entries = tocState.entries;
+    var entries = toc.entries;
     if (!entries.length) return;
 
-    var line = 112;
     var active = entries[0];
     for (var i = 0; i < entries.length; i += 1) {
-      if (entries[i].el.getBoundingClientRect().top <= line) active = entries[i];
+      if (entries[i].heading.getBoundingClientRect().top <= toc.line) active = entries[i];
     }
 
     // A last section shorter than the viewport can never cross the reading
     // line: the page runs out of scroll first. At the bottom, the last heading
-    // is by definition the one being read.
+    // is the one being read.
     var doc = document.documentElement;
     if (doc.scrollHeight > window.innerHeight + 4 &&
         window.scrollY + window.innerHeight >= doc.scrollHeight - 2) {
       active = entries[entries.length - 1];
     }
 
-    // The heading the reader clicked wins while it is on screen. A jump is not
-    // always honoured (the page can run out of scroll before the heading
-    // reaches the reading line), so position alone would keep the previous
-    // entry lit. Once the reader scrolls that heading out of view, position
-    // takes over again.
-    if (tocPending) {
-      var found = false;
-      for (var k = 0; k < entries.length; k += 1) {
-        if (entries[k].id !== tocPending) continue;
-        found = true;
-        var rect = entries[k].el.getBoundingClientRect();
-        if (rect.bottom > 0 && rect.top < window.innerHeight) active = entries[k];
-        else tocPending = '';
-        break;
-      }
-      if (!found) tocPending = '';
-    }
+    if (active === toc.current) return;
+    toc.current = active;
 
-    tocState.links.forEach(function (link) {
-      link.classList.remove('is-active', 'is-ancestor');
+    entries.forEach(function (entry) {
+      var on = entry === active;
+      entry.link.classList.toggle('is-active', on);
+      entry.link.classList.toggle('is-ancestor', false);
+      if (on) entry.link.setAttribute('aria-current', 'location');
+      else entry.link.removeAttribute('aria-current');
     });
-    active.link.classList.add('is-active');
 
     var li = active.link.closest('li');
     while (li) {
@@ -581,44 +598,29 @@
       li = parentLi;
     }
 
-    revealActiveTOC();
+    revealActiveTOC(active);
   }
 
-  function revealActiveTOC() {
-    var rail = document.querySelector('.toc-rail');
-    var active = document.querySelector('.toc-link.is-active');
-    if (!rail || !active) return;
+  function revealActiveTOC(entry) {
+    var rail = toc.rail;
+    var link = entry && entry.link;
+    if (!rail || !link) return;
     var rr = rail.getBoundingClientRect();
-    var ar = active.getBoundingClientRect();
+    var ar = link.getBoundingClientRect();
     if (ar.top < rr.top + 4) rail.scrollTop -= (rr.top - ar.top) + 12;
     else if (ar.bottom > rr.bottom - 4) rail.scrollTop += (ar.bottom - rr.bottom) + 12;
   }
 
-  var tocTimer = 0;
-  function onTOCScroll() {
-    if (tocTimer) return;
-    tocTimer = window.setTimeout(function () {
-      tocTimer = 0;
+  function scheduleTOC() {
+    if (!toc.entries.length || toc.frame) return;
+    toc.frame = window.requestAnimationFrame(function () {
+      toc.frame = 0;
       paintTOC();
-    }, 40);
+    });
   }
-  window.addEventListener('scroll', onTOCScroll, { passive: true });
-  window.addEventListener('resize', onTOCScroll);
 
-  // A click on a TOC entry pins that entry until the reader scrolls somewhere
-  // else, so the jump cannot leave the previous item highlighted.
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest ? event.target.closest('.toc-link') : null;
-    if (!link) return;
-    var href = link.getAttribute('href') || '';
-    if (href.charAt(0) !== '#') return;
-    tocPending = decodeURIComponent(href.slice(1));
-    paintTOC();
-  });
-
-  ['wheel', 'touchstart', 'keydown'].forEach(function (type) {
-    window.addEventListener(type, function () { tocPending = ''; }, { passive: true });
-  });
+  window.addEventListener('scroll', scheduleTOC, { passive: true });
+  window.addEventListener('resize', scheduleTOC);
 
   /* ---------- footnote preview ---------- */
   // Hovering (or tabbing to) a [^1] marker shows the note itself, so the
@@ -698,6 +700,7 @@
   window.addEventListener('scroll', hideFnPop, { passive: true });
 
   function initCopy() {
+    if (body.getAttribute('data-code-copy') === '0') return;
     var blocks = [].slice.call(document.querySelectorAll('.post-body figure.highlight, .post-body > pre'));
     blocks.forEach(function (block) {
       if (block.querySelector('.code-copy')) return;
