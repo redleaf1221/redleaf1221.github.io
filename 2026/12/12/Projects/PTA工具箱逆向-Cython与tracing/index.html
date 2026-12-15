@@ -622,7 +622,7 @@
 <p>这是Cython的字符串压缩选项.编译时把整张常量表zlib压成一个blob塞进<code>.rdata</code>,import时解压,再逐个<code>PyUnicode_InternFromString</code>.</p>
 <p><code>CYTHON_COMPRESS_STRINGS</code>是Cython 3.2.x引入的选项,在3.2.x之前,字符串压缩并不存在,默认明文.3.2.x,默认压缩方式是zlib,而3.3.x及以上则是LZSS<sup class="fn-ref" id="fnref9"><a href="#fn9" data-n="9" aria-label="footnote 9"></a></sup>.</p>
 <p>vSu1.0是zlib,v3.0是无压缩,这也说明了vSu1.0确实比v3.0晚,其实一直分析反了.</p>
-<h3 id="本来没想降维打击"><a href="#本来没想降维打击" class="headerlink" title="本来没想降维打击"></a>本来没想降维打击</h3><p>很不幸的是,就在2026-12-12,完成这一部分时,<a href="pylingual.io">pylingual.io</a>突发恶疾,523 Origin is unreachable.</p>
+<h3 id="本来没想降维打击"><a href="#本来没想降维打击" class="headerlink" title="本来没想降维打击"></a>本来没想降维打击</h3><p>很不幸的是,就在2026-12-12,完成这一部分时,<a target="_blank" rel="noopener" href="https://pylingual.io/">pylingual.io</a>突发恶疾,523 Origin is unreachable.</p>
 <p>于是直接本地部署<a target="_blank" rel="noopener" href="https://github.com/syssec-utd/pylingual">PyLingual</a>,修复一个因为我不想用uv只想用conda和pip而代码里直接引用uvx的错误,即可反编译<code>.pyc</code>.</p>
 <figure class="highlight plaintext"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><span class="line">&lt;module&gt;                              Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.decrypt                Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.get_sid                Success  Equal</span><br><span class="line">&lt;module&gt;.Tools.get_ntp_time           Success  Equal</span><br><span class="line">&lt;module&gt;.Key.__init__                 Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.__init__              Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.get_state             Success  Equal</span><br><span class="line">&lt;module&gt;.Verify.verify                Failure  Compilation Error</span><br></pre></td></tr></table></figure>
 
@@ -694,7 +694,7 @@
 <li>并且看作者的措辞,比如这个”666”,和算法选择都不像大学生,甚至没有一个非对称验签,那么作者基本90%是OI小子.</li>
 </ul>
 <p>那这个PTA工具箱来自2025年,也就是他的高二.</p>
-<p>我知道你想共情,啊作者好可怜你不许说他.</p>
+<p>我知道你想共情,啊~作者好可怜你不许说他~.</p>
 <p>但是,如果你高三基本没时间,那你为什么还要接着播,然后在群里@全体 进行一个直播(这个管理是个机器人之类的,我不知道,我也不在乎):</p>
 <p><img src="qq_at_live.png" alt="你订阅的UP「Leaked-翼龙-live」开播了！" title="你在直播三小"></p>
 <p>@全体 进行一个货币战争:</p>
