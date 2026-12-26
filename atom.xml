@@ -10,7 +10,19 @@
   <link href="https://redleaf1221.github.io/atom.xml" rel="self"/>
   <rights>All rights reserved 2026, MathTangent</rights>
   <title>MathTangent's Blog</title>
-  <updated>2026-12-13T12:38:27.000Z</updated>
+  <updated>2026-12-26T03:27:38.000Z</updated>
+  <entry>
+    <author>
+      <name>MathTangent</name>
+    </author>
+    <category term="reverse" scheme="https://redleaf1221.github.io/tags/reverse/"/>
+    <id>https://redleaf1221.github.io/2026/12/26/Projects/%E4%B8%BAjadx%E4%BF%AE%E4%B8%AAbug/</id>
+    <link href="https://redleaf1221.github.io/2026/12/26/Projects/%E4%B8%BAjadx%E4%BF%AE%E4%B8%AAbug/"/>
+    <published>2026-12-26T03:27:38.000Z</published>
+    <summary>也许jadx并不适合重度混淆的jar...</summary>
+    <title>为jadx修个bug</title>
+    <updated>2026-12-26T03:27:38.000Z</updated>
+  </entry>
   <entry>
     <author>
       <name>MathTangent</name>
