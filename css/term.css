@@ -1102,28 +1102,7 @@ body.no-tabs { --tabbar-h: 0px; }
 }
 
 .post-foot { margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line); }
-.post-nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
-.post-nav-link {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--panel);
-  transition: border-color 0.15s ease, background 0.15s ease;
-}
-.post-nav-link:hover { border-color: var(--accent); background: var(--panel-2); }
-.post-nav-label { font-family: var(--mono); font-size: 11px; color: var(--fg-dim); }
-.post-nav-title {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.post-nav-link.is-next { text-align: right; align-items: flex-end; }
-.back-link { display: inline-block; margin-top: 18px; font-family: var(--mono); font-size: 12.5px; color: var(--fg-dim); }
+.back-link { display: inline-block; font-family: var(--mono); font-size: 12.5px; color: var(--fg-dim); }
 .back-link:hover { color: var(--accent); }
 
 /* ---------- 15. prose ---------------------------------------------------- */
@@ -1635,7 +1614,7 @@ pre:hover .code-copy { opacity: 1; }
 /* ---------- 21. print ---------------------------------------------------- */
 
 @media print {
-  .topbar, .sidebar, .tabbar, .site-footer, .toc-rail, .pager, .post-nav { display: none !important; }
+  .topbar, .sidebar, .tabbar, .site-footer, .toc-rail, .pager { display: none !important; }
   body { background: #fff; color: #000; }
   .app-body { display: block; }
   .article-grid { display: block; }

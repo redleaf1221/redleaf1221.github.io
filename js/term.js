@@ -110,7 +110,9 @@
       track.appendChild(el);
     });
 
-    var empty = tabs.length === 0;
+    // Friends / about are plain views: the tab strip belongs to article
+    // browsing, so it must stay hidden even while article tabs are remembered.
+    var empty = tabs.length === 0 || paneKind() === 'plain';
     bar.classList.toggle('is-empty', empty);
     body.classList.toggle('no-tabs', empty);
 
